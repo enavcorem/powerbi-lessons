@@ -15,7 +15,7 @@ try{ var th=localStorage.getItem('masa-theme'); if(th==='light'||th==='dark') do
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800;900&family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="path.css">
+<link rel="stylesheet" href="path.css?v=0412">
 </head>
 <body>
 <div class="wrap">
@@ -112,7 +112,9 @@ try{ var th=localStorage.getItem('masa-theme'); if(th==='light'||th==='dark') do
   var ALIAS={ test:'obesity', test2:'social', test3:'ai-teens', 'social-test':'social' };
   var u=(new URLSearchParams(location.search).get('u')||'').toLowerCase();
   if(!/^[a-z0-9-]{2,40}$/.test(u)){ document.getElementById('stages').innerHTML='<p class="intro">חסר קישור אישי. בקשי מהמורה את הקישור שלך.</p>'; return; }
-  function add(src, next){ var s=document.createElement('script'); s.src=src; s.onload=next;
+  /* V: מחליפים בכל שינוי במנוע או ביחידות, כדי שדפדפן לא יערבב קובץ ישן מהמטמון עם קובץ חדש (4.12: PICK) */
+  var V='0512';
+  function add(src, next){ var s=document.createElement('script'); s.src=src+'?v='+V; s.onload=next;
     s.onerror=function(){ document.getElementById('stages').innerHTML='<p class="intro">הקישור לא נמצא. בדקי שהעתקת אותו עד הסוף.</p>'; }; document.body.appendChild(s); }
   add('units/'+(ALIAS[u]||u)+'.js', function(){
     if(ALIAS[u] && window.UNIT){ window.UNIT.id=u; window.UNIT.title='🧪 '+window.UNIT.title; }

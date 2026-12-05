@@ -1,7 +1,9 @@
 /* מנוע המסע: משותף לכל היחידות.
    כל מה שייחודי ליחידה יושב ב-units/<id>.js (window.UNIT): השלבים, המילון, השאלות, הפרומפט והסטטוס.
    יחידה של תלמידה אחת: מסלול 'a' בלבד. זוג: 'a' ו-'b', עם החלפת מסלול.
-   מפתחות: שדה שאלה a1-rel, סימון שאלה a-q1-v, ניסוח מחדש a1, רמזים לפי מסלול. */
+   מפתחות: שדה שאלה a1-rel, סימון שאלה a-q1-v, ניסוח מחדש a1, רמזים לפי מסלול.
+   יחידה עם U.PICK (בחירה מרשימה, 4.12): המפתחות לפי מזהה קבוע של השאלה (a11-rel, a-q11-v), לא לפי המיקום.
+   יחידה בלי U.PICK מתנהגת בדיוק כמו קודם. */
 (function(){
   'use strict';
   var U = window.UNIT;
@@ -46,24 +48,76 @@
   function fv(id){ return String(state.f[id]||'').trim(); }
   function fieldDone(id){
     var v=fv(id);
+    if(PICK && /^pick-[sab]$/.test(id)) return pickDone(id.slice(5));
     if(U.fieldDone){ var r=U.fieldDone(id, v, api); if(r!==undefined) return r; }
     if(id==='rows') return /\d{3,}/.test(v);
     if(id==='frame') return v==='a' || v==='b';
     return v.length>=FMIN;
   }
-  function qs(tr){ return U.TRACKS[tr].qs; }
+  /* ---------- בחירה מרשימה (U.PICK) ----------
+     פעיל רק ביחידה שמגדירה U.PICK = { n:{s:2, own:3}, shared:[שאלות], why:[[קוד,תווית]], intro }.
+     מאגר משותף: PICK.shared (לכל שאלה id, ואופציונלי clash:{a:[ids], b:[ids]} = שאלות אישיות שנבלעות בה).
+     מאגר אישי: TRACKS[tr].qs. לשאלה בלי id המזהה הוא המיקום שלה (1–5), ולכן שאלות שהיו ביחידה לפני הבחירה
+     שומרות את המפתחות הישנים (a1-rel) וכל מה שנכתב בהן. old:true = שאלה שירדה מהתפריט: מוצגת רק אם כתבו בה.
+     השדות: pick-s (משותפות, של הזוג), pick-a / pick-b (אישיות), pickwhy-<s|a|b>-<id> (שבבי הסיבה), pick-note-<s|a|b>.
+     תשובות לא נמחקות אף פעם: הבחירה רק קובעת אילו שאלות מוצגות. */
+  var PICK = U.PICK || null;
+  var PN = PICK ? { s:(PICK.n && PICK.n.s) || 2, own:(PICK.n && PICK.n.own) || 3 } : null;
+  var WHY = PICK ? (PICK.why || [['c','👔 הלקוח יחליט לפי זה'], ['d','🗂️ יש את העמודות'], ['i','✨ מעניין אותי']]) : [];
+  var SPOOL = [], OPOOL = {}, pickOpen = false;
+  if(PICK){
+    SPOOL = (PICK.shared||[]).map(function(q){ return Object.assign({}, q, { id:String(q.id), shared:true }); });
+    TR.forEach(function(t){ OPOOL[t] = U.TRACKS[t].qs.map(function(q, k){ return Object.assign({}, q, { id:String(q.id!=null ? q.id : k+1) }); }); });
+    TR.forEach(function(t){ var seen={}; SPOOL.concat(OPOOL[t]).forEach(function(q){ if(seen[q.id]) console.warn('PICK: מזהה כפול', t, q.id); seen[q.id]=1; }); });
+  }
+  function idList(v){ return String(v||'').split(',').map(function(x){ return x.trim(); }).filter(Boolean); }
+  function ids_(l){ return l.map(function(q){ return q.id; }); }
+  /* האם כתבו משהו בשאלה id במסלול tr (שדה, סימון או ניסוח מחדש) */
+  function hasWork(tr, id){
+    var pre=tr+id+'-', c=tr+'-q'+id+'-';
+    return Object.keys(state.f).some(function(x){ return x.indexOf(pre)===0 && String(state.f[x]||'').trim(); }) ||
+      Object.keys(state.checks).some(function(x){ return x.indexOf(c)===0 && state.checks[x]; }) || !!String(state.rw[tr+id]||'').trim();
+  }
+  function pickSet(g){ return !!String(state.f['pick-'+g]||'').trim(); }
+  function blockedFor(tr, sIds){ var out={};
+    SPOOL.forEach(function(q){ if(sIds.indexOf(q.id)>=0 && q.clash && q.clash[tr]) q.clash[tr].forEach(function(x){ out[String(x)]=1; }); });
+    return out; }
+  /* עוד לא בחרו (השדה ריק): נחשבות כבחורות השאלות שכבר כתבו בהן. כך מי שהתחילה לפני הבחירה רואה את מה שכתבה */
+  function selS(){
+    var ids = pickSet('s') ? idList(state.f['pick-s']) : ids_(SPOOL.filter(function(q){ return TR.some(function(t){ return hasWork(t, q.id); }); }));
+    return SPOOL.filter(function(q){ return ids.indexOf(q.id)>=0; }).slice(0, PN.s);
+  }
+  function selOwn(tr, sIds){
+    var bl=blockedFor(tr, sIds || ids_(selS()));
+    var pool=OPOOL[tr].filter(function(q){ return !bl[q.id]; });
+    var ids = pickSet(tr) ? idList(state.f['pick-'+tr]) : ids_(pool.filter(function(q){ return hasWork(tr, q.id); }));
+    return pool.filter(function(q){ return ids.indexOf(q.id)>=0; }).slice(0, PN.own);
+  }
+  function pickDone(g){
+    if(!pickSet(g)) return false;
+    var sel = g==='s' ? selS() : selOwn(g);
+    return sel.length===(g==='s' ? PN.s : PN.own) && sel.every(function(q){ return !!fv('pickwhy-'+g+'-'+q.id); });
+  }
+  function qs(tr){ if(!PICK) return U.TRACKS[tr].qs; var s=selS(); return s.concat(selOwn(tr, ids_(s))); }
+  /* המזהה של השאלה במיקום n. בלי PICK: המיקום עצמו. עם PICK ובלי שאלה במיקום הזה: מקום שמור ('_3'), שאף פעם לא מסומן */
+  function qk(tr, n){ if(!PICK) return String(n); var q=qs(tr)[n-1]; return q ? q.id : '_'+n; }
+  function qKey(tr, n){ return tr+qk(tr, n); }
+  function posOf(tr, id){ if(!PICK) return +id; var l=qs(tr); for(var i=0;i<l.length;i++){ if(l[i].id===String(id)) return i+1; } return 0; }
+  /* מספר השאלה בסטטוס: בזוג בלי PICK, ב׳ ממשיכה מ-6 (כמו במקור). עם PICK: 1–5 של כל אחת */
+  function qNum(tr, n){ return (U.pair && !PICK && tr==='b') ? n+5 : n; }
+  function qCount(){ return PICK ? PN.s+PN.own : null; }
   /* כרטיס שאלה: 4 שדות חובה (נספרים באחוז ובסטטוס) ו-3 להעמקה (מקופלים, לא נספרים).
      יחידה יכולה לקבוע חובה אחרת ב-U.QREQ */
   var QREQ = U.QREQ || ['rel','cols','viz','claim'];
   var CERF = ['claim','evid','reason','alt'];
   function isReq(x){ return QREQ.indexOf(x)>=0; }
   function qIds(tr, n){
-    var k=tr+n, ids=[];
+    var q=qk(tr, n), k=tr+q, ids=[];
     function f(x){ if(isReq(x)) ids.push('f:'+k+'-'+x); }
     ['rel','cols','viz'].forEach(f);
-    ids.push('c:'+tr+'-q'+n+'-v', 'c:'+tr+'-q'+n+'-k');
+    ids.push('c:'+tr+'-q'+q+'-v', 'c:'+tr+'-q'+q+'-k');
     CERF.forEach(f);
-    ids.push('c:'+tr+'-q'+n+'-t');
+    ids.push('c:'+tr+'-q'+q+'-t');
     return ids;
   }
   /* השאלה הראשונה שעוד לא הושלמה (0 אם כולן הושלמו) */
@@ -71,7 +125,9 @@
   function seqIds(x, tr){
     tr = tr || state.track;
     if(x.gate) return ['c:'+x.id];
-    if(x.track){ var ids=[]; for(var n=1;n<=qs(tr).length;n++) ids=ids.concat(qIds(tr,n)); return ids; }
+    /* עם PICK: שני שדות הבחירה, ותמיד n.s+n.own שאלות (מקום שמור לשאלה שעוד לא נבחרה), כדי שהאחוז לא יקפוץ */
+    if(x.track){ var ids=PICK ? ['f:pick-s', 'f:pick-'+tr] : [], N=PICK ? qCount() : qs(tr).length;
+      for(var n=1;n<=N;n++) ids=ids.concat(qIds(tr,n)); return ids; }
     return x.items.map(function(it,k){ return /^f:/.test(it[0]) ? it[0] : 'c:'+x.id+'-'+(k+1); });
   }
   function isDone(id){ return id.indexOf('f:')===0 ? fieldDone(id.slice(2)) : !!state.checks[id.slice(2)]; }
@@ -82,7 +138,7 @@
   }
   function blockedBy(i){ for(var j=0;j<i;j++){ if(SEQ[j].gate && !state.checks[SEQ[j].id]) return SEQ[j]; } return null; }
   function pct(tr){ var t=0,d=0; SEQ.forEach(function(x){ var ids=seqIds(x,tr); t+=ids.length; d+=countDone(ids); }); return Math.round(d*100/t); }
-  function qText(tr, n){ var r=(state.rw[tr+n]||'').trim(); return r || qs(tr)[n-1].t; }
+  function qText(tr, n){ var r=(state.rw[qKey(tr,n)]||'').trim(), q=qs(tr)[n-1]; return r || (q ? q.t : ''); }
   function name(tr){ return String(state.names[tr]||'').trim(); }
   function trShort(tr){ return tr==='a'?'א׳':'ב׳'; }
   function who(tr){ var nm=name(tr); return 'תלמידה '+trShort(tr)+(nm?' ('+nm+')':''); }
@@ -90,11 +146,14 @@
   function idLabel(id){
     var m;
     if(id.indexOf('f:')===0){ var k=id.slice(2);
-      if((m=k.match(/^([ab])(\d)-(\w+)$/))){ var q=QF.filter(function(x){ return x[0]===m[3]; })[0]; return 'שאלה '+m[2]+': '+(q?q[1]:m[3]); }
+      if(PICK){ if(k==='pick-s') return '🎯 בחירת '+PN.s+' שאלות משותפות'; if(/^pick-[ab]$/.test(k)) return '🎯 בחירת '+PN.own+' שאלות אישיות';
+        if(/^[ab]_\d+-/.test(k)) return '🎯 בחירת השאלות'; }
+      if((m=k.match(/^([ab])(\d+)-(\w+)$/))){ var q=QF.filter(function(x){ return x[0]===m[3]; })[0]; return 'שאלה '+posOf(m[1],m[2])+': '+(q?q[1]:m[3]); }
       if(k==='order') return 'כפילויות: לפני או אחרי';
       return (U.FLABEL||{})[k]||k; }
     var c=id.slice(2);
-    if((m=c.match(/^([ab])-q(\d)-(\w)$/))){ var qc=QC.filter(function(x){ return x[0]===m[3]; })[0]; return 'שאלה '+m[2]+': '+(qc?qc[1]:''); }
+    if(PICK && /^[ab]-q_\d+-/.test(c)) return '🎯 בחירת השאלות';
+    if((m=c.match(/^([ab])-q(\d+)-(\w)$/))){ var qc=QC.filter(function(x){ return x[0]===m[3]; })[0]; return 'שאלה '+posOf(m[1],m[2])+': '+(qc?qc[1]:''); }
     for(var i=0;i<SEQ.length;i++){ var x=SEQ[i]; if(x.gate && x.id===c) return '✋ '+x.t;
       if(!x.gate && !x.track && c.indexOf(x.id+'-')===0){ var it=x.items[+c.slice(x.id.length+1)-1]; if(it) return it[0].replace(/`/g,''); } }
     return c;
@@ -132,14 +191,89 @@
   var CERPH = { claim:'משפט אחד', evid:'בגרף ___ רואים ש___', reason:'זה מראה ש___ כי ___', alt:'אולי ___' };
   function cerHTML(list, key){ return list.map(function(x){ return areaHTML(key+'-'+x, ql(x), CERPH[x], true); }).join(''); }
   /* שאלה אחת בכל פעם: רק השאלה הנוכחית פתוחה, ופתיחת שאלה סוגרת את האחרות (ב-toggle למטה) */
+  /* ---------- שלב הבחירה (רק עם U.PICK) ---------- */
+  function shortQ(t){ return String(t||'').replace(/^🤝\s*משותפת:\s*/,''); }
+  function pickCard(g, q, on, o){
+    var why=idList(state.f['pickwhy-'+g+'-'+q.id]);
+    var h='<div class="pcard'+(on?' on':'')+(o.blocked?' blocked':'')+'"><button type="button" class="ptoggle" data-pick="'+g+'" data-qid="'+q.id+'" aria-pressed="'+on+'"'+(o.blocked?' disabled':'')+'>'+
+      '<span class="pbox" aria-hidden="true">'+(on?'✓':'')+'</span><span class="ptx"><b>'+esc(shortQ(q.t))+'</b>'+
+      (q.gain ? '<span class="gain">💼 מה זה נותן ללקוח: '+fmt(q.gain)+'</span>' : '')+
+      (o.lock ? '<span class="pnote">🔒 '+T('כבר כתבת כאן. אם תחליפי, מה שכתבת נשמר וחוזר כשבוחרים שוב.','כבר כתבתן כאן. אם תחליפו, מה שכתבתן נשמר וחוזר כשבוחרים שוב.')+'</span>' : '')+
+      (o.note ? '<span class="pnote">'+o.note+'</span>' : '')+'</span></button>';
+    if(on) h+='<div class="pchips" role="group" aria-label="למה בחרתן בשאלה הזו?"><span class="pwhy">למה?</span>'+WHY.map(function(w){ var a=why.indexOf(w[0])>=0;
+      return '<button type="button" class="pchip" data-pick="'+g+'" data-qid="'+q.id+'" data-why="'+w[0]+'" aria-pressed="'+a+'">'+w[1]+'</button>'; }).join('')+'</div>';
+    return h+'</div>';
+  }
+  function pickHTML(tr){
+    var sSel=ids_(selS()), oSel=ids_(selOwn(tr, sSel)), bl=blockedFor(tr, sSel), dS=pickDone('s'), dO=pickDone(tr);
+    var avail=OPOOL[tr].filter(function(q){ return (!q.old || hasWork(tr, q.id)); });
+    var h='<details class="pick" id="pick-box"'+((pickOpen || !(dS && dO))?' open':'')+'><summary><span class="pk-h">🎯 '+T('בוחרים את השאלות','בוחרות את השאלות')+'</span>'+
+      '<small>🤝 '+sSel.length+'/'+PN.s+(dS?' ✓':'')+' · '+trShort(tr)+' '+oSel.length+'/'+PN.own+(dO?' ✓':'')+'</small><span class="chev" aria-hidden="true">▾</span></summary><div class="pick-body">'+
+      '<p class="pick-intro">'+(PICK.intro || 'הקישו על השאלות שאתן רוצות לחקור, ולכל שאלה שבחרתן הקישו גם <b>למה</b> (אפשר יותר מסיבה אחת). אפשר להחליף אחר כך, ומה שכתבתן לא נמחק.')+'</p>'+
+      '<h5 class="pk-sec">🤝 משותפות: בוחרות יחד '+PN.s+' מתוך '+SPOOL.length+'</h5>'+
+      '<p class="pk-sub">כל אחת בונה דשבורד משלה לכל שאלה משותפת, ומציגה אותו לבד בבוחן.</p>'+
+      SPOOL.map(function(q){ var on=sSel.indexOf(q.id)>=0; return pickCard('s', q, on, { lock: on && TR.some(function(t){ return hasWork(t, q.id); }) }); }).join('')+
+      areaHTML('pick-note-s', '✏️ עוד משהו על הבחירה המשותפת? <small>(לא חובה)</small>', '', true)+
+      '<h5 class="pk-sec">👩 '+esc(who(tr))+': בוחרת '+PN.own+' מתוך '+avail.filter(function(q){ return !bl[q.id]; }).length+'</h5>'+
+      avail.map(function(q){ var on=oSel.indexOf(q.id)>=0, b=!!bl[q.id], w=hasWork(tr, q.id);
+        return pickCard(tr, q, on, { blocked:b, lock: on && w,
+          note: b ? '⛔ דומה לשאלה משותפת שבחרתן, ולכן לא נבחרת פעמיים.'+(w?' מה שנכתב בה שמור.':'') : (q.old ? '📦 שאלה מהגרסה הקודמת. יש בה תשובות, והן שמורות.' : (q.note ? fmt(q.note) : '')) }); }).join('')+
+      areaHTML('pick-note-'+tr, '✏️ עוד משהו על הבחירה שלי? <small>(לא חובה)</small>', '', true);
+    return h+'</div></details>';
+  }
+  /* הקשה על כרטיס: בוחרת או מורידה. מורידים שאלה שכבר כתבו בה רק אחרי אישור, ושום תשובה לא נמחקת */
+  function pickToggle(g, id){
+    var isS=g==='s', cur=ids_(isS ? selS() : selOwn(g)), on=cur.indexOf(id)>=0, need=isS ? PN.s : PN.own;
+    if(on){
+      var worked = isS ? TR.some(function(t){ return hasWork(t, id); }) : hasWork(g, id);
+      if(worked && !confirm(T('כבר כתבת בשאלה הזו. מה שכתבת לא יימחק: הוא נשמר, וחוזר אם תבחרי בה שוב. להחליף בכל זאת?',
+        'כבר כתבתן בשאלה הזו. מה שכתבתן לא יימחק: הוא נשמר, וחוזר אם תבחרו בה שוב. להחליף בכל זאת?'))) return false;
+      cur=cur.filter(function(x){ return x!==id; });
+    } else {
+      if(cur.length>=need){ toast('✋ בוחרים '+need+'. קודם מורידים אחת'); return false; }
+      if(isS){ /* משותפת שבולעת שאלה אישית שכבר נבחרה: האישית יוצאת מהבחירה (התשובות נשמרות) */
+        var q=SPOOL.filter(function(x){ return x.id===id; })[0], hit=[];
+        TR.forEach(function(t){ var os=ids_(selOwn(t)); ((q.clash && q.clash[t]) || []).forEach(function(c){ c=String(c); if(os.indexOf(c)>=0) hit.push([t, c, hasWork(t, c)]); }); });
+        if(hit.some(function(h){ return h[2]; }) && !confirm('השאלה המשותפת הזו דומה לשאלה אישית שכבר התחלתן ('+hit.map(function(h){ return trShort(h[0]); }).join(', ')+
+          '). האישית תצא מהבחירה, ומה שנכתב בה נשמר. אחר כך בוחרים במקומה שאלה אחרת. להמשיך?')) return false;
+        hit.forEach(function(h){ state.f['pick-'+h[0]] = ids_(selOwn(h[0])).filter(function(x){ return x!==h[1]; }).join(',') || ','; });
+      }
+      cur=cur.concat(id);
+    }
+    var pool = isS ? SPOOL : OPOOL[g];
+    state.f['pick-'+g] = ids_(pool.filter(function(q){ return cur.indexOf(q.id)>=0; })).join(',') || ',';  /* ',' = בחרו במפורש אפס, כדי שהבחירה האוטומטית (לפי מה שכתבו) לא תחזיר את מה שהורידו */
+    return true;
+  }
+  function pickWhy(g, id, w){
+    var k='pickwhy-'+g+'-'+id, l=idList(state.f[k]), i=l.indexOf(w);
+    if(i>=0) l.splice(i,1); else l.push(w);
+    state.f[k]=l.join(',');
+    /* בחירה אוטומטית (לפי מה שכבר כתבו) נשמרת ברגע שמקישים סיבה */
+    if(!pickSet(g)) state.f['pick-'+g]=ids_(g==='s' ? selS() : selOwn(g)).join(',');
+  }
+  function pickStatus(){
+    function line(g, q){ var w=idList(state.f['pickwhy-'+g+'-'+q.id]).map(function(c){ var x=WHY.filter(function(y){ return y[0]===c; })[0]; return x ? x[1] : c; });
+      var t=plain(shortQ(q.t)); return '• '+(t.length>70 ? t.slice(0,68)+'…' : t)+(w.length ? '\n   למה: '+w.join(' · ') : ''); }
+    var L=['🎯 הבחירה ('+PN.s+' משותפות + '+PN.own+' לכל אחת)'], s=selS();
+    L.push('🤝 משותפות: '+(pickSet('s') ? s.length+'/'+PN.s : '(עוד לא בחרו)'));
+    s.forEach(function(q){ L.push(line('s', q)); });
+    if(fv('pick-note-s')) L.push('   הערה: '+fv('pick-note-s'));
+    TR.forEach(function(t){ var o=selOwn(t); L.push('👩 '+who(t)+': '+(pickSet(t) ? o.length+'/'+PN.own : '(עוד לא בחרה)'));
+      o.forEach(function(q){ L.push(line(t, q)); }); if(fv('pick-note-'+t)) L.push('   הערה: '+fv('pick-note-'+t)); });
+    return L.join('\n');
+  }
+  /* הסטטוס למורה (העתקה, תצוגה וגיליון): של היחידה, ועם PICK גם מה נבחר ולמה */
+  function statusText(){ var s=U.buildStatus(api); return PICK ? s+'\n\n'+pickStatus() : s; }
   function questionsHTML(){
-    var tr=state.track, cq=curQ(tr), total=qs(tr).length;
-    var html='<div class="skills">'+['visuals','slicer','conditional-format'].map(skillLink).join('')+'</div><div class="qs">';
+    var tr=state.track, cq=curQ(tr), total=PICK ? qCount() : qs(tr).length;
+    var html=(PICK ? pickHTML(tr) : '')+'<div class="skills">'+['visuals','slicer','conditional-format'].map(skillLink).join('')+'</div><div class="qs">';
+    if(PICK && !qs(tr).length) html+='<p class="pick-empty">'+T('קודם בוחרים שאלות למעלה, ואז הן יופיעו כאן.','קודם בוחרות שאלות למעלה, ואז הן יופיעו כאן.')+'</p>';
     qs(tr).forEach(function(q, k){
-      var n=k+1, key=tr+n, ids=qIds(tr,n), dn=countDone(ids), all=dn===ids.length;
+      var n=k+1, key=qKey(tr,n), qn=qk(tr,n), ids=qIds(tr,n), dn=countDone(ids), all=dn===ids.length;
       var req=CERF.filter(isReq), deep=CERF.filter(function(x){ return !isReq(x); });
       var deepOpen=deep.some(function(x){ return fv(key+'-'+x); });
-      html += '<details class="q'+(all?' done':'')+'" data-q="'+n+'"'+(n===cq?' open':'')+'><summary><span class="qn">'+(all?'✓':n)+'</span><h4 class="qt"><span class="qtx">'+esc(qText(tr,n))+'</span>'+
+      var tag = (PICK && q.shared && !/🤝/.test(q.t)) ? '<span class="shared-tag">🤝 משותפת</span>' : '';
+      html += '<details class="q'+(all?' done':'')+'" data-q="'+n+'"'+(n===cq?' open':'')+'><summary><span class="qn">'+(all?'✓':n)+'</span><h4 class="qt">'+tag+'<span class="qtx">'+esc(qText(tr,n))+'</span>'+
         '<small><span data-qpill="'+n+'">'+dn+'/'+ids.length+'</span> · שאלה '+n+' מתוך '+total+'</small></h4><span class="chev" aria-hidden="true">▾</span></summary><div class="q-body">'+
         '<div class="qb rel"><h5 class="h">'+ql('relH')+'</h5><p>'+ql('relP')+'</p>'+
           '<textarea id="f-'+key+'-rel" data-f="'+key+'-rel" aria-label="למה שאלה '+n+' רלוונטית ללקוח" placeholder="'+esc(ql('relPh'))+'">'+esc(state.f[key+'-rel']||'')+'</textarea></div>'+
@@ -152,7 +286,7 @@
         '<div class="qb trap"><h5 class="h">💣 שאלת המלכודת</h5><p>'+fmt(q.trap)+'</p></div>'+
         '<div class="qb cer"><h5 class="h">🧠 טענה ← ראיה ← נימוק</h5>'+cerHTML(req, key)+
           (deep.length ? '<details class="deep"'+(deepOpen?' open':'')+'><summary>להעמקה <small>(לא חובה, ולא נספר באחוז)</small></summary>'+cerHTML(deep, key)+'</details>' : '')+'</div>'+
-        '<div class="checks">'+QC.map(function(it){ return checkHTML(tr+'-q'+n+'-'+it[0], it[1]); }).join('')+'</div>'+
+        '<div class="checks">'+QC.map(function(it){ return checkHTML(tr+'-q'+qn+'-'+it[0], it[1]); }).join('')+'</div>'+
         '<div class="field"><label for="rw-'+key+'">'+ql('rw')+'</label><input type="text" id="rw-'+key+'" data-rw="'+key+'" placeholder="'+esc(ql('rwPh'))+'" value="'+esc(state.rw[key]||'')+'"></div>'+
         (n<total ? '<button type="button" class="btn ghost small qnext" data-next="'+(n+1)+'">לשאלה '+(n+1)+' <span aria-hidden="true">←</span></button>' : '')+
         '</div></details>';
@@ -239,7 +373,7 @@
     $('goNow').setAttribute('href', cur<0?'#status':'#'+cx.id);
     var suf = U.trackSuffix ? U.trackSuffix(api) : '';
     $('trackLabel').textContent = (U.pair ? 'מסלול '+who(tr) : 'המסלול של '+(name('a')||'התלמידה'))+(suf?' · '+suf:'');
-    $('preview').textContent=U.buildStatus(api);
+    $('preview').textContent=statusText();
     $('aiPrompt').textContent=U.buildPrompt(api, tr);
     /* הוק אופציונלי ליחידה: עדכון חלקים בדף שתלויים בהחלטות (למשל פסקת הלקוחה) */
     if(U.onRefresh) U.onRefresh(api);
@@ -305,7 +439,7 @@
   function copyStatus(){
     var missing=TR.filter(function(t){ return !name(t); })[0];
     if(missing){ $('name-'+missing).focus(); toast(T('✏️ כתבי קודם את השם שלך למעלה','✏️ כתבו קודם את השמות שלכן למעלה')); return; }
-    copy(U.buildStatus(api), T('✅ הסטטוס הועתק! הדביקי בוואטסאפ למורה','✅ הסטטוס הועתק! הדביקו בוואטסאפ למורה'));
+    copy(statusText(), T('✅ הסטטוס הועתק! הדביקי בוואטסאפ למורה','✅ הסטטוס הועתק! הדביקו בוואטסאפ למורה'));
   }
 
   /* ---------- שלד הדף מתוך היחידה ---------- */
@@ -337,7 +471,7 @@
 
   var api = { fv:fv, esc:esc, fmt:fmt, T:T, areaHTML:areaHTML, checkHTML:checkHTML, hintHTML:hintHTML,
     pct:pct, currentIndex:currentIndex, seqIds:seqIds, isDone:isDone, countDone:countDone, idLabel:idLabel, qIds:qIds, qText:qText,
-    name:name, who:who, trShort:trShort, hintList:hintList, SEQ:SEQ };
+    qKey:qKey, qNum:qNum, qs:qs, name:name, who:who, trShort:trShort, hintList:hintList, SEQ:SEQ };
   /* היחידה קוראת api.state.checks וכו' — שומרים על הפניה חיה */
   Object.defineProperty(api, 'state', { get:function(){ return state; } });
 
@@ -357,7 +491,7 @@
   function stageText(tr){ var c=currentIndex(tr); if(c<0) return '🏁 סיימה'; var x=SEQ[c]; return x.gate ? '✋ '+plain(x.t) : 'שלב '+x.num+': '+plain(x.t); }
   function summary(){ var p={}, s={}; TR.forEach(function(t){ p[t]=pct(t); s[t]=stageText(t); });
     /* status: אותו טקסט שהתלמידה מעתיקה למורה (בזוג: של שתיהן). הגיליון שומר אותו, והמורה רואה אותו בלוח */
-    var st=''; try{ st=String(U.buildStatus(api)||''); }catch(e){}
+    var st=''; try{ st=String(statusText()||''); }catch(e){}
     return { pct:p, stage:s, stuck:state.open, status:st }; }
   var SYNC_MSG = { loading:'⏳ טוען את מה שנשמר…', pending:'✏️ נשמר במכשיר…', saving:'⏳ שומר אצל המורה…', saved:'☁️ נשמר אצל המורה',
     offline:'📴 אין חיבור. נשמר במכשיר, ויישלח כשהרשת תחזור',
@@ -422,8 +556,8 @@
         save(); refresh();
         if(t.checked){
           if(/^g\d$/.test(t.dataset.id)){ toast('✋ אושר! ממשיכים'); celebrate(); return; }
-          var m=t.dataset.id.match(/^([ab])-q(\d)-/);
-          if(m){ var ids=qIds(m[1], +m[2]); if(countDone(ids)===ids.length){ toast('🎉 דשבורד '+m[2]+' מוכן!'); celebrate(); return; } }
+          var m=t.dataset.id.match(/^([ab])-q(\d+)-/), ps=m ? posOf(m[1], m[2]) : 0;
+          if(ps){ var ids=qIds(m[1], ps); if(countDone(ids)===ids.length){ toast('🎉 דשבורד '+ps+' מוכן!'); celebrate(); return; } }
           celebrate();
         }
       }
@@ -433,11 +567,21 @@
       if(t.dataset && t.dataset.f && t.type!=='radio'){ state.f[t.dataset.f]=t.value; save(); updateLocks(t.dataset.f); refresh(); celebrate(); return; }
       if(t.dataset && t.dataset.rw){
         state.rw[t.dataset.rw]=t.value; save();
-        var box=t.closest('.q'), k=t.dataset.rw; if(box) box.querySelector('.qtx').textContent=qText(k[0], +k.slice(1));
+        var box=t.closest('.q'); if(box) box.querySelector('.qtx').textContent=qText(state.track, +box.dataset.q);
         refresh();
       }
     });
     stages.addEventListener('click', function(e){
+      /* שלב הבחירה: כרטיס (בוחרת/מורידה) או שבב סיבה. אחרי ציור מחדש הפוקוס חוזר לאותו כפתור */
+      var pb=PICK && e.target.closest && e.target.closest('button.ptoggle, button.pchip');
+      if(pb){
+        var g=pb.dataset.pick, id=pb.dataset.qid, w=pb.dataset.why, sel;
+        if(w){ pickWhy(g, id, w); sel='button.pchip[data-pick="'+g+'"][data-qid="'+id+'"][data-why="'+w+'"]'; }
+        else { if(!pickToggle(g, id)) return; sel='button.ptoggle[data-pick="'+g+'"][data-qid="'+id+'"]'; }
+        pickOpen=true; save(); lastCur=currentIndex(); keepOpenRender(); refresh(); celebrate();
+        var fb=stages.querySelector(sel); if(fb) fb.focus({preventScroll:true});
+        return;
+      }
       var nx=e.target.closest && e.target.closest('button.qnext');
       if(nx){ var nq=document.querySelector('details.q[data-q="'+nx.dataset.next+'"]'); if(!nq) return;
         nq.open=true; nq.scrollIntoView({block:'start'}); nq.querySelector('summary').focus(); return; }
@@ -452,6 +596,7 @@
     });
     stages.addEventListener('toggle', function(e){
       var d=e.target, h=state.hints[state.track];
+      if(d.id==='pick-box'){ pickOpen=d.open; return; }
       /* שאלה אחת בכל פעם */
       if(d.open && d.classList && d.classList.contains('q')){
         Array.prototype.forEach.call(stages.querySelectorAll('details.q[open]'), function(o){ if(o!==d) o.open=false; }); return; }
