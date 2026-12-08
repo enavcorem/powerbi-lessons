@@ -113,7 +113,7 @@ try{ var th=localStorage.getItem('masa-theme'); if(th==='light'||th==='dark') do
   var u=(new URLSearchParams(location.search).get('u')||'').toLowerCase();
   if(!/^[a-z0-9-]{2,40}$/.test(u)){ document.getElementById('stages').innerHTML='<p class="intro">חסר קישור אישי. בקשי מהמורה את הקישור שלך.</p>'; return; }
   /* V: מחליפים בכל שינוי במנוע או ביחידות, כדי שדפדפן לא יערבב קובץ ישן מהמטמון עם קובץ חדש (4.12: PICK) */
-  var V='0712b';
+  var V='0812';
   function add(src, next){ var s=document.createElement('script'); s.src=src+'?v='+V; s.onload=next;
     s.onerror=function(){ document.getElementById('stages').innerHTML='<p class="intro">הקישור לא נמצא. בדקי שהעתקת אותו עד הסוף.</p>'; }; document.body.appendChild(s); }
   add('units/'+(ALIAS[u]||u)+'.js', function(){
