@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>העבודה הכתובה: בודקות את הפרק</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="style.css?v=7">
+<style>
+/* בודקות את הפרק: CSS ייחודי לדף הזה. style.css לא משתנה.
+   המקור לתבנית עצמה: מידע ונתונים - יב - תשפז\תבנית עבודה כתובה\_build\content.mjs (9.12).
+   התבנית לא חוזרת על מה שכתוב כאן, וכאן לא חוזרים על השורות הכחולות שבתבנית. */
+.a-card { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; margin: 12px 0; padding: 0 18px; box-shadow: var(--shadow); scroll-margin-top: 16px; }
+.a-card > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 14px 0; }
+.a-card > summary::-webkit-details-marker { display: none; }
+.a-card[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+.a-card > summary::after { content: "פתיחה ▾"; margin-inline-start: auto; font-size: 13.5px; color: var(--muted); }
+.a-card[open] > summary::after { content: "סגירה ▴"; }
+.a-n { display: inline-flex; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; flex: none; align-self: center; }
+:root[data-theme="dark"] .a-n { color: #0f1513; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .a-n { color: #0f1513; } }
+.a-t { font-family: var(--display); font-size: 21px; font-weight: 700; }
+.a-prog { font-size: 13.5px; color: var(--muted); }
+.a-prog.done { color: var(--accent-ink); font-weight: 700; }
+.a-body { padding-bottom: 16px; }
+.a-body h3 { font-size: 16px; margin: 16px 0 6px; color: var(--accent-ink); }
+
+/* הדוגמה: אפורה, כדי שלא ייראה כמו משהו להעתיק */
+.a-ex { background: var(--surface-2); border-inline-start: 4px solid var(--line); border-radius: 3px; padding: 8px 14px; font-size: 15.5px; }
+.a-ex p { margin: 6px 0; }
+.a-ex table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 6px 0; }
+.a-ex th, .a-ex td { border: 1px solid var(--line); padding: 4px 8px; text-align: start; vertical-align: top; }
+.a-ex th { background: var(--surface); }
+.a-no { color: var(--clay); font-weight: 700; }
+.a-yes { color: var(--accent-ink); font-weight: 700; }
+
+/* הבדיקה: תיבות סימון אמיתיות, נשמרות בדפדפן */
+ul.a-check { list-style: none; padding: 0; margin: 0; }
+ul.a-check li { margin: 6px 0; }
+ul.a-check label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; font-size: 15.5px; line-height: 1.5; }
+ul.a-check input { width: 19px; height: 19px; margin-top: 3px; flex: none; accent-color: var(--accent); }
+ul.a-check input:checked + span { color: var(--muted); text-decoration: line-through; }
+
+.a-ai { margin-top: 12px; font-size: 14.5px; color: var(--muted); }
+.a-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.a-act { font: inherit; font-size: 14.5px; cursor: pointer; border: 1px dashed var(--line); background: var(--surface); color: var(--muted); border-radius: 999px; padding: 5px 14px; }
+
+@media (max-width: 520px) {
+  .a-card { padding: 0 12px; }
+  .a-t { font-size: 19px; }
+  .a-ex table { font-size: 13px; }
+}
+@media print {
+  .a-bar, .a-card > summary::after { display: none !important; }
+  .a-card { box-shadow: none; break-inside: avoid; }
+}
+</style>
+</head>
+<body class="v2" data-lesson="avoda">
+<div class="wrap">
+
+<header class="intro">
+  <p class="eyebrow"><a href="index.html">פאוור BI</a> · י״ב · העבודה הכתובה</p>
+  <h1>בודקות את הפרק</h1>
+  <p class="lede">סיימתן לכתוב פרק בתבנית? פותחות את הכרטיס שלו: <strong>דוגמה קצרה, ובדיקה.</strong>
+  מסמנות ✓ על מה שכבר יש. מה שלא מסומן: חוזרות לתבנית ומשלימות.</p>
+  <p class="sub">כל הדוגמאות מפרויקט בדוי אחד: המוקד העירוני 106 בגבעת הדקל, עיר שלא קיימת. לא מעתיקות, רק רואות איך זה נראה.
+  רוצות עזרה מבינה מלאכותית? נותנות לה את מה שכתבתן ואת הבדיקה מהכרטיס, ומבקשות שתגיד מה חסר, לא שתכתוב.</p>
+  <div class="a-bar">
+    <button class="a-act" id="a-open" type="button">לפתוח את כולם</button>
+    <button class="a-act" id="a-close" type="button">לסגור את כולם</button>
+    <button class="a-act" id="a-reset" type="button">לנקות את הסימונים</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ===== פרק 1 ===== -->
+<details class="a-card" id="p1">
+  <summary><span class="a-n">1</span><span class="a-t">הלקוח והמטרה</span><span class="a-prog"></span></summary>
+  <div class="a-body">
+    <h3>דוגמה</h3>
+    <div class="a-ex">
+      <p>רונית אברהמי מנהלת את המוקד העירוני 106 בעיריית גבעת הדקל, עיר של כ־85,000 תושבים. המוקד מקבל כ־35 פניות ביום, ומעביר כל אחת למחלקה המטפלת. בסקר העירייה לשנת 2024, 41% מהתושבים לא היו מרוצים מזמן הטיפול, והמועצה קבעה יעד: לקצר אותו ב־20%, בלי להוסיף תקנים.</p>
+      <p><b>מטרת החקר</b> היא לבדוק את עומס הפניות ואת זמני הטיפול בשנים 2022–2024, לפי נושא, שכונה ושעה.</p>
+      <p><b>המטרה האנליטית:</b> מטרת הדוח היא לספק לרונית אברהמי תמונת מצב מבוססת נתונים על עומס הפניות וזמני הטיפול, כדי להחליט איך לחלק מחדש את צוותי השטח ואת משמרות המוקדנים.</p>
+    </div>
+    <h3>בודקות</h3>
+    <ul class="a-check">
+      <li><label><input type="checkbox" data-k="p1-1"><span>יש שם ותפקיד מדויק, לא רק שם של ארגון.</span></label></li>
+      <li><label><input type="checkbox" data-k="p1-2"><span>יש עובדה אחת על הבעיה, עם מספר ומקור. המקור מופיע גם בטבלת המקורות.</span></label></li>
+      <li><label><input type="checkbox" data-k="p1-3"><span>המטרה האנליטית נגמרת ב״כדי להחליט...״. אחרי שהלקוח יקרא את הדוח, הוא יודע מה לעשות.</span></label></li>
+      <li><label><input type="checkbox" data-k="p1-4"><span>כל מה שהמטרה מזכירה (שנים, מקומות, קבוצות) קיים כעמודה בקובץ.</span></label></li>
+      <li><label><input type="checkbox" data-k="p1-5"><span>עד חצי עמוד. המטרה הועתקה גם לשער.</span></label></li>
+    </ul>
+  </div>
+</details>
+
+<!-- ===== פרק 2 ===== -->
+<details class="a-card" id="p2">
+  <summary><span class="a-n">2</span><span class="a-t">תיעוד מסד הנתונים</span><span class="a-prog"></span></summary>
+  <div class="a-body">
+    <h3>דוגמה: המסד הראשי (2.1)</h3>
+    <div class="a-ex">
+      <p><b>המסד הראשי:</b> ״פניות למוקד 106״ מכיל את כל הפניות שהתקבלו במוקד בשנים 2022–2024. הוא פורסם באתר הנתונים הפתוחים של עיריית גבעת הדקל [קישור]. במסד 39,290 שורות ו־14 עמודות, וכל שורה היא פנייה אחת. הנתונים נרשמו בידי המוקדנים בזמן הפנייה, ולכן הם נתונים אמיתיים.</p>
+      <p><b>החיבור בין המסדים:</b> המסדים מתחברים בעמודה שכונה. בזכות החיבור אפשר לחשב פניות ל־1,000 תושבים, ולא רק מספר פניות.</p>
+    </div>
+    <h3>דוגמה: שתי שורות במילון (2.2)</h3>
+    <div class="a-ex">
+      <table>
+        <tr><th>קובץ</th><th>עמודה</th><th>מה היא אומרת</th><th>סוג</th></tr>
+        <tr><td>פניות</td><td>מספר_פנייה</td><td>מספר שהמוקד נותן לכל פנייה</td><td>מזהה</td></tr>
+        <tr><td>פניות</td><td>ציון_שביעות_רצון</td><td>ציון שהתושב נתן אחרי הטיפול, 1 עד 5</td><td>כמותי</td></tr>
+      </table>
+    </div>
+    <h3>דוגמה: משפט מתחת לגרף (2.3)</h3>
+    <div class="a-ex">
+      <p>זמן הטיפול נע בין 0 ל־212 ימים, ורוב הפניות נסגרות תוך שבוע. ב־37 פניות תאריך הסגירה מוקדם מתאריך הפתיחה, וזה לא ייתכן.</p>
+    </div>
+    <h3>בודקות</h3>
+    <ul class="a-check">
+      <li><label><input type="checkbox" data-k="p2-1"><span>לכל מסד: מקור עם קישור, מספר שורות ועמודות (מהקובץ, לא מהאתר), ומה מייצגת שורה אחת. בראשי: לפחות 500 שורות ו־10 עמודות.</span></label></li>
+      <li><label><input type="checkbox" data-k="p2-2"><span>כתוב מי אסף את הנתונים ואיך.</span></label></li>
+      <li><label><input type="checkbox" data-k="p2-3"><span>כתוב באיזו עמודה המסדים מתחברים, ומה החיבור מאפשר.</span></label></li>
+      <li><label><input type="checkbox" data-k="p2-4"><span>כל העמודות במילון, גם אלה שיורדו בטיוב, ולכל אחת סוג.</span></label></li>
+      <li><label><input type="checkbox" data-k="p2-5"><span>4–5 גרפים מלפני הטיוב, ומתחת לכל אחד מה נראה בו חריג.</span></label></li>
+      <li><label><input type="checkbox" data-k="p2-6"><span>(אחרי הדשבורד) צילום ERD, ומשפט שמסביר את הקשר.</span></label></li>
+    </ul>
+  </div>
+</details>
+
+<!-- ===== פרק 3 ===== -->
+<details class="a-card" id="p3">
+  <summary><span class="a-n">3</span><span class="a-t">טיוב והכנת הנתונים</span><span class="a-prog"></span></summary>
+  <div class="a-body">
+    <h3>דוגמה: תהליך הטיוב (3.1)</h3>
+    <div class="a-ex">
+      <p><b>שורות כפולות:</b> נמצאו 425 פניות כפולות: אותו רחוב, אותו נושא ואותה דקה. נשארה הראשונה, כי זו אותה פנייה שנשלחה בשני ערוצים, והיא הייתה נספרת פעמיים.</p>
+      <p><b>סינון:</b> הורדה העמודה מזהה_מוקדן, כי אף שאלה לא צריכה אותה. לא סוננו שורות.</p>
+      <p>בסוף הטיוב נשארו 38,865 שורות ו־13 עמודות, מתוך 39,290 שורות ו־14 עמודות במקור.</p>
+      <table>
+        <tr><th>עמודה</th><th>מה נמצא</th><th>מה הוחלט ולמה</th></tr>
+        <tr><td>שכונה</td><td>23 ערכים ל־16 שכונות (2,104 שורות בכתיב אחר, כמו ״נ. גפן״). 186 ריקים</td><td>הכתיב אוחד. הריקים הושלמו לפי הרחוב, כי השכונה צריכה לשאלה 2</td></tr>
+        <tr><td>ציון_שביעות_רצון</td><td>23,575 ריקים (60%)</td><td>לא הושלם: אין דרך לדעת מה התושב היה עונה. המגבלה כתובה בסיכום</td></tr>
+      </table>
+    </div>
+    <h3>דוגמה: חישובים ומדדים (3.2)</h3>
+    <div class="a-ex">
+      <table>
+        <tr><th>שם</th><th>סוג</th><th>הנוסחה</th><th>לאיזו שאלה</th></tr>
+        <tr><td>זמן_טיפול_ימים</td><td>עמודה מחושבת</td><td>תאריך_סגירה פחות תאריך_פתיחה</td><td>2, 4</td></tr>
+        <tr><td>פניות ל־1,000 תושבים</td><td>מדד</td><td dir="ltr" style="text-align:right">DIVIDE([מספר פניות], SUM(שכונות[מספר_תושבים])) * 1000</td><td>2</td></tr>
+      </table>
+    </div>
+    <h3>בודקות</h3>
+    <ul class="a-check">
+      <li><label><input type="checkbox" data-k="p3-1"><span>בכפולות, בחסרים, בחריגים ובערכים לא אחידים יש מספר, גם אם הוא 0.</span></label></li>
+      <li><label><input type="checkbox" data-k="p3-2"><span>לכל פעולה כתוב למה. גם ״לא טויב״ הוא החלטה, כשכתוב למה.</span></label></li>
+      <li><label><input type="checkbox" data-k="p3-3"><span>כתוב כמה שורות ועמודות נשארו, ומתוך כמה.</span></label></li>
+      <li><label><input type="checkbox" data-k="p3-4"><span>הטבלה מהאקסל הודבקה כטבלה (לא כתמונה), עם ״מה נמצא״ ו״מה הוחלט ולמה״.</span></label></li>
+      <li><label><input type="checkbox" data-k="p3-5"><span>(אחרי הדשבורד) כל מדד שבדשבורד מופיע בטבלה 3, עם הנוסחה. יש לפחות 3 מדדים וטבלת DIM אחת.</span></label></li>
+    </ul>
+  </div>
+</details>
+
+<!-- ===== פרק 4 ===== -->
+<details class="a-card" id="p4">
+  <summary><span class="a-n">4</span><span class="a-t">תקציר הניתוח</span><span class="a-prog"></span></summary>
+  <div class="a-body">
+    <h3>לא ככה, אלא ככה</h3>
+    <div class="a-ex">
+      <p><span class="a-no">לא ככה:</span> ״בגרף הראשון רואים את השכונות, והעמודה הגבוהה ביותר היא של הפארק.״ זה תיאור של הגרף, ואת זה הלקוח רואה לבד.</p>
+      <p><span class="a-yes">אלא ככה:</span> ״בשתי השכונות הוותיקות הטיפול איטי כמעט פי 2 מבשאר העיר (6.5 ימים מול 3.4), אף שמגיעות מהן פחות פניות.״ זו מסקנה, עם מספר.</p>
+    </div>
+    <h3>דוגמה: שאלה אחת מלאה</h3>
+    <div class="a-ex">
+      <p><b>שאלה 2: באילו שכונות הטיפול איטי במיוחד, גם ביחס למספר התושבים?</b></p>
+      <p><b>הממצא:</b> בשתי השכונות הוותיקות, הדקל הישנה ונווה גפן, זמן הטיפול הרגיל (החציון) הוא 6.5 ימים, כמעט פי 2 מבשאר העיר (3.4). מגיעות מהן פחות פניות ביחס למספר התושבים (128 ו־141 ל־1,000 תושבים, מול 162 בעיר כולה). העיכוב מרוכז בשני נושאים: מדרכות ומאור.</p>
+      <p><b>המשמעות לרונית אברהמי:</b> תוספת מוקדנים כנראה לא תקצר את הזמן בשכונות האלה. כדאי לקבוע לקבלן של המדרכות והמאור יעד זמן נפרד, ולעקוב אחריו בדשבורד.</p>
+    </div>
+    <h3>בודקות</h3>
+    <ul class="a-check">
+      <li><label><input type="checkbox" data-k="p4-1"><span>בכל שאלה יש גם ״הממצא״ וגם ״המשמעות״.</span></label></li>
+      <li><label><input type="checkbox" data-k="p4-2"><span>בכל ״הממצא״ יש מספר, ואין ״בגרף רואים...״.</span></label></li>
+      <li><label><input type="checkbox" data-k="p4-3"><span>בכל ״המשמעות״ יש משהו שהלקוח יכול לעשות, או לא לעשות.</span></label></li>
+      <li><label><input type="checkbox" data-k="p4-4"><span>אין ״גורם״ או ״בגלל״ כשהנתונים מראים רק ששני דברים מופיעים יחד.</span></label></li>
+      <li><label><input type="checkbox" data-k="p4-5"><span>השאלות יחד עונות על המטרה מפרק 1.</span></label></li>
+    </ul>
+  </div>
+</details>
+
+<!-- ===== פרק 5 ===== -->
+<details class="a-card" id="p5">
+  <summary><span class="a-n">5</span><span class="a-t">סיכום</span><span class="a-prog"></span></summary>
+  <div class="a-body">
+    <h3>דוגמה</h3>
+    <div class="a-ex">
+      <p>מטרת הדוח הייתה לספק לרונית אברהמי תמונת מצב על עומס הפניות וזמני הטיפול, כדי להחליט איך לחלק מחדש את צוותי השטח ואת משמרות המוקדנים. מהניתוח עולות שתי מסקנות עיקריות. הראשונה, 38% מהפניות מגיעות בין 07:00 ל־11:00, בשעות שבהן עובדים רק שני מוקדנים. השנייה, העיכוב בטיפול מרוכז במדרכות ובמאור, ובשתי שכונות ותיקות.</p>
+      <p>לכן, <b>נראה שאפשר להתקרב ליעד המועצה בלי תקנים חדשים:</b> להעביר משמרת אחת לשעות הבוקר, ולקבוע יעד זמן לקבלן המדרכות והמאור. יש לזכור שציון שביעות הרצון חסר ב־60% מהפניות, ולכן כדאי לשלוח סקר קצר אחרי כל פנייה שנסגרת.</p>
+    </div>
+    <h3>בודקות</h3>
+    <ul class="a-check">
+      <li><label><input type="checkbox" data-k="p5-1"><span>המשפט הראשון מזכיר את המטרה.</span></label></li>
+      <li><label><input type="checkbox" data-k="p5-2"><span>2–3 מסקנות, עם מספר לכל אחת. לא כל השאלות, רק מה שהכי חשוב למטרה.</span></label></li>
+      <li><label><input type="checkbox" data-k="p5-3"><span>יש משפט שעונה ישירות על ״כדי להחליט...״ מפרק 1.</span></label></li>
+      <li><label><input type="checkbox" data-k="p5-4"><span>יש מגבלה אחת של הנתונים.</span></label></li>
+    </ul>
+  </div>
+</details>
+
+<!-- ===== מקורות ===== -->
+<details class="a-card" id="src">
+  <summary><span class="a-n">מק</span><span class="a-t">מקורות מידע</span><span class="a-prog"></span></summary>
+  <div class="a-body">
+    <h3>דוגמה (המקורות בדויים)</h3>
+    <div class="a-ex">
+      <table>
+        <tr><th>המקור</th><th>קישור</th><th>איפה ולמה שימש בעבודה</th></tr>
+        <tr><td>סקר שביעות רצון התושבים של עיריית גבעת הדקל, 2024</td><td>[קישור]</td><td>פרק 1: הנתון ש־41% מהתושבים לא מרוצים מזמן הטיפול</td></tr>
+        <tr><td>דף ״מחלקת תשתיות״ באתר העירייה</td><td>[קישור]</td><td>פרק 4, שאלה 2: מי מטפל במדרכות ובמאור</td></tr>
+      </table>
+    </div>
+    <h3>בודקות</h3>
+    <ul class="a-check">
+      <li><label><input type="checkbox" data-k="src-1"><span>לפחות 3 מקורות, מלבד מסדי הנתונים.</span></label></li>
+      <li><label><input type="checkbox" data-k="src-2"><span>כל קישור נפתח. מקור שהבינה הציעה: פתחתן, קראתן, והוא קיים.</span></label></li>
+      <li><label><input type="checkbox" data-k="src-3"><span>כל מקור מוזכר בפרק שכתוב בטבלה.</span></label></li>
+    </ul>
+  </div>
+</details>
+
+<!-- ===== נספח ===== -->
+<details class="a-card" id="ai">
+  <summary><span class="a-n">נס</span><span class="a-t">נספח הבינה המלאכותית</span><span class="a-prog"></span></summary>
+  <div class="a-body">
+    <h3>דוגמה: שתי שורות בטבלה</h3>
+    <div class="a-ex">
+      <table>
+        <tr><th>פרק</th><th>הבקשה</th><th>מה נעשה עם התשובה</th></tr>
+        <tr><td>1</td><td>לבדוק את הפרק מול הבדיקה של פרק 1, ולומר מה חסר</td><td>היא שאלה מה יקרה אם המנהלת לא תעשה כלום. נוסף משפט על יעד המועצה</td></tr>
+        <tr><td>4, שאלה 2</td><td>לבדוק אם ״הממצא״ מתאר גרף או מסיק מסקנה</td><td>המשפט ״בגרף רואים...״ הוחלף במסקנה עם מספר</td></tr>
+      </table>
+    </div>
+    <h3>בודקות</h3>
+    <ul class="a-check">
+      <li><label><input type="checkbox" data-k="ai-1"><span>כל שימוש בבינה רשום בטבלה, גם בדיקה קטנה.</span></label></li>
+      <li><label><input type="checkbox" data-k="ai-2"><span>בכל שורה כתוב מה נעשה עם התשובה: קיבלתן, שיניתן, או החלטתן שהיא לא נכונה.</span></label></li>
+      <li><label><input type="checkbox" data-k="ai-3"><span>יש קישורים לשיחות או צילומי מסך, באותו סדר כמו בטבלה.</span></label></li>
+    </ul>
+  </div>
+</details>
+
+<!-- ===== לפני ההגשה ===== -->
+<details class="a-card" id="send">
+  <summary><span class="a-n">✓</span><span class="a-t">לפני ההגשה</span><span class="a-prog"></span></summary>
+  <div class="a-body">
+    <ul class="a-check">
+      <li><label><input type="checkbox" data-k="send-1"><span>נמחקו העמוד הראשון של התבנית וכל השורות הכחולות. לא נשאר טקסט צהוב.</span></label></li>
+      <li><label><input type="checkbox" data-k="send-2"><span>כתוב בגוף שלישי סביל: ״נמצא״, ״נבדק״, ״הוחלט״. אין ״מצאנו״ ואין ״אנחנו״.</span></label></li>
+      <li><label><input type="checkbox" data-k="send-3"><span>תוכן העניינים עודכן, ומספרי העמודים נכונים.</span></label></li>
+      <li><label><input type="checkbox" data-k="send-4"><span>הקישור לתיקיית הפרויקט נפתח בחלון גלישה בסתר.</span></label></li>
+      <li><label><input type="checkbox" data-k="send-5"><span>המטרה בשער זהה למשפט האחרון של פרק 1.</span></label></li>
+      <li><label><input type="checkbox" data-k="send-6"><span>נשמר כ־PDF.</span></label></li>
+    </ul>
+  </div>
+</details>
+
+</main>
+
+<footer>
+  <p><a href="index.html">← חזרה למפת הדרך</a> · <a href="maslul.html">המסלול לדוח</a> · <a href="kelim.html">ארגז כלים לטיוב</a></p>
+  <p>הסימונים נשמרים רק בדפדפן הזה. במחשב משותף: ״לנקות את הסימונים״ בסוף.</p>
+</footer>
+
+</div>
+<script>
+/* סימונים נשמרים ב-localStorage, ספירה בכל כרטיס, קישור לכרטיס (#p3) פותח אותו. בלי תלויות */
+(function () {
+  var KEY = 'avoda-check-v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { saved = {}; }
+  var cards = Array.prototype.slice.call(document.querySelectorAll('details.a-card'));
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('ul.a-check input'));
+
+  function count(card) {
+    var all = card.querySelectorAll('ul.a-check input'), on = 0;
+    Array.prototype.forEach.call(all, function (b) { if (b.checked) on++; });
+    var el = card.querySelector('.a-prog');
+    el.textContent = on + ' מתוך ' + all.length;
+    el.classList.toggle('done', on === all.length);
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
+
+  boxes.forEach(function (b) {
+    b.checked = saved[b.dataset.k] === true;
+    b.addEventListener('change', function () {
+      saved[b.dataset.k] = b.checked;
+      save();
+      count(b.closest('details'));
+    });
+  });
+  cards.forEach(count);
+
+  function setAll(open) { cards.forEach(function (d) { d.open = open; }); }
+  document.getElementById('a-open').addEventListener('click', function () { setAll(true); });
+  document.getElementById('a-close').addEventListener('click', function () { setAll(false); });
+  document.getElementById('a-reset').addEventListener('click', function () {
+    if (!confirm('לנקות את כל הסימונים בדף?')) return;
+    saved = {}; save();
+    boxes.forEach(function (b) { b.checked = false; });
+    cards.forEach(count);
+  });
+
+  function openFromHash() {
+    var el = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+})();
+</script>
+</body>
+</html>
