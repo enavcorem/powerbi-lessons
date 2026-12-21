@@ -197,6 +197,23 @@ footer { margin: 34px 0 40px; padding-top: 14px; border-top: 1px solid var(--lin
 .rules b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.05rem; }
 pre.code { direction: ltr; text-align: left; background: #1e2240; color: #e8eaff; border-radius: 8px; padding: 10px 14px; font-size: .82rem; line-height: 1.55; overflow-x: auto; margin: 6px 0 10px; }
 .body p { margin: 6px 0; }
+.pbi { display: block; direction: ltr; text-align: right; font-size: .78rem; color: var(--blue); font-weight: 600; }
+.tbls { display: grid; gap: 6px; margin: 8px 0; font-size: .88rem; }
+.tbls > div { background: var(--blue-soft); border-radius: 8px; padding: 6px 10px; line-height: 1.9; }
+.tbls b { font-family: var(--display); font-weight: 400; color: var(--blue); margin-inline-end: 6px; }
+small.tb { font-size: .68rem; color: var(--muted); background: #eef0f8; border-radius: 4px; padding: 0 4px; margin-inline-start: 3px; }
+ol.how { margin: 4px 0 2px; padding-inline-start: 22px; font-size: .92rem; }
+ol.how li { margin: 3px 0; }
+ol.how li::marker { color: var(--violet); font-weight: 700; }
+ul.mini { margin: 4px 0; padding-inline-start: 20px; font-size: .93rem; }
+.stepbox { border: 1px solid var(--line); border-inline-start: 5px solid var(--blue); border-radius: 8px; padding: 8px 14px; margin: 8px 0; background: #fff; }
+.stepbox.kpi { border-inline-start-color: var(--mid); }
+.stepbox.sl { border-inline-start-color: #e0b45a; background: #fffaf0; }
+.stepbox.page { border-inline-start-color: var(--muted); background: #f7f8fd; }
+.stepbox h4 { margin: 0 0 2px; font-family: var(--display); font-weight: 400; font-size: 1.02rem; }
+.stepbox h4 i { font-style: normal; color: var(--violet); margin-inline-end: 6px; }
+.whyp { margin: 2px 0 4px !important; font-size: .88rem; color: var(--muted); }
+code { direction: ltr; unicode-bidi: isolate; }
 @media (max-width: 620px) {
   .scr-grid { grid-template-columns: 1fr; }
   .rules { grid-template-columns: 1fr; }
@@ -222,7 +239,7 @@ pre.code { direction: ltr; text-align: left; background: #1e2240; color: #e8eaff
 <li><b><span class="num">3</span>3–4 גרפים</b><span>לכל גרף תת-שאלה משלו, והיא הכותרת שלו.</span></li>
 </ol>
 
-<p class="note"><b>המספרים לא כתובים כאן.</b> בשרטוטים יש ״?״ במקום מספר: אותו אתן מגלות. <b>הצבעים בשרטוט</b> רק מראים סוג גרף, הם לא נתונים.
+<p class="note"><b>רק מה שיש לכן:</b> הכול בנוי מהעמודות של <code>פרופיל</code> ו-<code>פעילות</code>, ומחמש קבוצות שבונים בכרטיס 0. <b>המספרים לא כתובים כאן.</b> בשרטוטים יש ״?״ במקום מספר: אותו אתן מגלות. <b>הצבעים בשרטוט</b> רק מראים סוג גרף, הם לא נתונים.
 <b>בינה מלאכותית?</b> נותנות לה את השרטוט ואת מה שבניתן, ומבקשות שתגיד מה חסר, לא שתבנה.</p>
 
 <section style="margin-top:26px">
@@ -247,54 +264,76 @@ pre.code { direction: ltr; text-align: left; background: #1e2240; color: #e8eaff
 
 <main id="main">
 
-<details class="card" id="cols">
-<summary><span class="badge">0</span><span class="ttl">לפני הכול: העמודות המחושבות<small>בונות פעם אחת, ומשתמשות בהן בכל הדשבורדים</small></span><span class="prog"><span class="t"></span><span class="bar"><i></i></span></span></summary>
+<details class="card" id="prep">
+<summary><span class="badge">0</span><span class="ttl">לפני הכול: הכנה בפאוור BI<small>פעם אחת, ומשתמשות בזה בכל הדשבורדים</small></span><span class="prog"><span class="t"></span><span class="bar"><i></i></span></span></summary>
 <div class="body">
-<p>בנתונים אין עמודה שאומרת ״מוכרת״ או ״רדום״. יש רק מספרים. רוב השאלות מדברות על <b>קבוצות</b>, ולכן בונות עמודה שהופכת את המספרים לתווית, ואותה שמים על ציר, במקרא או בסלייסר.</p>
-<h3>בפאוור BI <span class="tag ck">Power Query</span></h3>
-<p>Home ← Transform data ← <b>Add Column ← Custom Column</b>. שם, נוסחה, OK. בכותרת העמודה: <b>Text</b>. בסוף: Close &amp; Apply.</p>
-<p><b>״תפקיד״</b> (״גם וגם״ ראשון: המקרה הכי צר בא קודם, אחרת מי שגם קנתה תקבל ״מוכר/ת״)</p>
-<pre class="code">if [productsSold] &gt; 0 and [productsBought] &gt; 0 then "גם וגם"
-else if [productsSold] &gt; 0 then "מוכר/ת"
-else if [productsBought] &gt; 0 then "קונה"
-else "רדום/ה"</pre>
-<p><b>״פלטפורמה״</b> (אם יש שגיאה: לשנות את סוג <code>hasAnyApp</code> ל-True/False)</p>
-<pre class="code">if [hasAnyApp] then "אפליקציה" else "אתר בלבד"</pre>
-<p><b>קבוצות.</b> New group בפאוור BI מחלק רק לטווחים שווים, ולכן גם הקבוצות נבנות כעמודה. <b>המספר בתחילת התווית</b> שומר על הסדר בגרף.</p>
-<pre class="code">// קבוצת מכירות
-if [productsSold] = 0 then "0. לא מכר/ה"
-else if [productsSold] = 1 then "1. פריט אחד"
-else if [productsSold] &lt;= 5 then "2. 2–5"
-else if [productsSold] &lt;= 20 then "3. 6–20"
-else "4. מעל 20"
+<p>הדשבורדים בנויים <b>רק מהעמודות שיש לכן בשתי הטבלאות</b>: <code>פרופיל</code> (מי המשתמש) ו-<code>פעילות</code> (מה הוא עושה). אין טבלה משלימה אחרת.</p>
+<div class="tbls">
+<div><b>פרופיל</b> <code>identifierHash</code> <code>gender</code> <code>hasAnyApp</code> <code>hasIosApp</code> <code>hasAndroidApp</code> <code>hasProfilePicture</code> ועוד</div>
+<div><b>פעילות</b> <code>identifierHash</code> <code>productsSold</code> <code>productsBought</code> <code>productsListed</code> <code>productsWished</code> <code>socialProductsLiked</code> <code>socialNbFollowers</code> <code>socialNbFollows</code> <code>daysSinceLastLogin</code></div>
+</div>
 
-// קבוצת קניות
-if [productsBought] = 0 then "0. לא קנה/תה"
-else if [productsBought] = 1 then "1. פריט אחד"
-else if [productsBought] &lt;= 5 then "2. 2–5"
-else "3. 6 ומעלה"
+<h3>1. הקשר בין הטבלאות <span class="tag ck">Model view</span></h3>
+<ol class="how">
+<li>בצד שמאל של המסך: הסמל השלישי, <b>Model view</b>.</li>
+<li>צריך להיות קו בין <code>פרופיל</code> ל-<code>פעילות</code>, על <code>identifierHash</code>, עם <b>1</b> בשני הצדדים.</li>
+<li>אין קו? גוררות את <code>identifierHash</code> מטבלה אחת אל <code>identifierHash</code> בשנייה.</li>
+</ol>
 
-// קבוצת כניסה
-if [daysSinceLastLogin] &lt;= 30 then "1. עד 30 יום"
-else if [daysSinceLastLogin] &lt;= 90 then "2. 31–90"
-else if [daysSinceLastLogin] &lt;= 365 then "3. 91–365"
-else "4. מעל שנה"
+<h3>2. שלא יחבר את המזהים <span class="tag ck">פעם אחת</span></h3>
+<p><code>identifierHash</code> הוא מספר, ולכן פאוור BI מנסה לחבר אותו (Sum). אבל אנחנו רוצות <b>לספור</b> משתמשים.</p>
+<ol class="how">
+<li>בחלונית <b>Data</b> (מימין) לוחצות על <code>identifierHash</code> בטבלת <code>פרופיל</code>.</li>
+<li>למעלה נפתח <b>Column tools</b>. ב-<b>Summarization</b> בוחרות <b>Don't summarize</b>.</li>
+<li>אותו דבר ב-<code>identifierHash</code> של <code>פעילות</code>.</li>
+</ol>
+<p>מעכשיו, בכל גרף שכתוב בו <b>"ספירה"</b>: גוררות את <code>identifierHash</code>, לוחצות על החץ הקטן ליד השם שלו בתיבה, ובוחרות <b>Count</b>.</p>
 
-// לייק ומועדפים
-if [socialProductsLiked] &gt; 0 then "עשה לייק" else "בלי לייק"
-if [productsWished] &gt; 0 then "שמר במועדפים" else "בלי מועדפים"</pre>
-<h3>באקסל <span class="tag ex">Ctrl+T קודם</span></h3>
-<pre class="code">=IF(AND([@productsSold]&gt;0,[@productsBought]&gt;0),"גם וגם",IF([@productsSold]&gt;0,"מוכר/ת",IF([@productsBought]&gt;0,"קונה","רדום/ה")))
-=IF([@hasAnyApp],"אפליקציה","אתר בלבד")
-=IFS([@productsSold]=0,"0. לא מכר/ה",[@productsSold]=1,"1. פריט אחד",[@productsSold]&lt;=5,"2. 2–5",[@productsSold]&lt;=20,"3. 6–20",TRUE,"4. מעל 20")</pre>
+<h3>3. חמש קבוצות כן/לא <span class="tag ex">New group</span></h3>
+<p>כדי להשוות ״מי שמכר״ מול ״מי שלא״, צריך שדה עם שני ערכים. בונים אותו מהעמודה עצמה, בלי נוסחה. <b>זה המתכון, לדוגמה על <code>productsSold</code>:</b></p>
+<ol class="how">
+<li>בחלונית <b>Data</b>: קליק ימני על <code>productsSold</code> (בטבלת <code>פעילות</code>) ← <b>New group</b>.</li>
+<li><b>Group type:</b> בוחרות <b>List</b>.</li>
+<li><b>Name</b> (למעלה): כותבות <code>מכר?</code></li>
+<li>ברשימה <b>Ungrouped values</b> מסמנות רק את <b>0</b>, ולוחצות <b>Group</b>.</li>
+<li>לחיצה כפולה על שם הקבוצה החדשה, ומשנות ל-<code>לא מכר/ה</code>.</li>
+<li>מסמנות <b>Include Other group</b>. לחיצה כפולה על <b>Other</b>, ומשנות ל-<code>מכר/ה</code>.</li>
+<li><b>OK</b>. השדה החדש מופיע בטבלת <code>פעילות</code>, עם סמל של קבוצה.</li>
+</ol>
+<table class="why">
+<tr><th>#</th><th>על איזו עמודה (בטבלת פעילות)</th><th>Name</th><th>הקבוצה של 0</th><th>Other</th></tr>
+<tr><td>1</td><td><code>productsSold</code></td><td><code>מכר?</code></td><td>לא מכר/ה</td><td>מכר/ה</td></tr>
+<tr><td>2</td><td><code>productsBought</code></td><td><code>קנה?</code></td><td>לא קנה/תה</td><td>קנה/תה</td></tr>
+<tr><td>3</td><td><code>socialProductsLiked</code></td><td><code>לייק?</code></td><td>בלי לייק</td><td>עשה לייק</td></tr>
+<tr><td>4</td><td><code>productsWished</code></td><td><code>מועדפים?</code></td><td>בלי מועדפים</td><td>שמר במועדפים</td></tr>
+<tr><td>5</td><td><code>productsBought</code> (שוב)</td><td><code>כמה קנה</code></td><td>0 ← לא קנה/תה, <b>ו-1 בקבוצה נפרדת</b> ← פריט אחד</td><td>2 ומעלה</td></tr>
+</table>
+
+<h3>4. איך שמים פילטר <span class="tag ck">Filters</span></h3>
+<ol class="how">
+<li>לוחצות על הגרף. בחלונית <b>Filters</b> יש <b>Filters on this visual</b> (רק לגרף הזה) ו-<b>Filters on this page</b> (לכל הדשבורד).</li>
+<li>גוררות את העמודה (למשל <code>productsSold</code>) אל <b>Add data fields here</b>.</li>
+<li><b>Filter type: Advanced filtering</b>. ב-<b>Show items when the value</b> בוחרות, למשל, <b>is greater than</b>, וכותבות <b>0</b>.</li>
+<li><b>Apply filter</b>.</li>
+</ol>
+<p>שני פילטרים על אותו גרף פועלים <b>ביחד</b> (גם וגם). כך סופרים, למשל, מי שלא מכר <b>וגם</b> לא קנה.</p>
+
+<h3>5. אחוזים בלי נוסחה</h3>
+<ul class="mini">
+<li><b>100% stacked column chart:</b> כל עמודה = 100%, ורואים איזה חלק ממנה בכל צבע. זו הדרך להשוות קבוצות בגודל שונה.</li>
+<li><b>Donut chart:</b> ב-Format ← <b>Detail labels</b> ← <b>Label contents</b> בוחרות <b>Percent of total</b>.</li>
+<li><b>שני כרטיסים זה ליד זה</b> (הכול, והחלק). את האחוז כותבות בכותרת או בעבודה.</li>
+</ul>
+<p><b>True / False:</b> בעמודות כמו <code>hasAnyApp</code>, ‏True = כן. אפשר לשנות את השם בגרף: לחיצה כפולה על השדה בתיבה, וכותבות, למשל, <code>יש אפליקציה</code>.</p>
+
 <h3>בודקות <span class="tag ck">✓ נשמר בדפדפן</span></h3>
 <ul class="check">
-<li><label><input type="checkbox"><span>ספרנו כמה יש מכל ערך של ״תפקיד״: 100 גם וגם · 189 מוכר/ת · 692 קונה · 10,329 רדום/ה</span></label></li>
-<li><label><input type="checkbox"><span>״אפליקציה״ יצא 2,653</span></label></li>
-<li><label><input type="checkbox"><span>הקבוצות מופיעות בגרף בסדר הנכון</span></label></li>
-<li><label><input type="checkbox"><span>כתבנו בפרק 3 לכל עמודה: מאילו עמודות, מה הכלל, ולמה צריך אותה</span></label></li>
+<li><label><input type="checkbox"><span>יש קו 1:1 בין <code>פרופיל</code> ל-<code>פעילות</code></span></label></li>
+<li><label><input type="checkbox"><span><code>identifierHash</code> על Don't summarize, בשתי הטבלאות</span></label></li>
+<li><label><input type="checkbox"><span>כרטיס עם Count של <code>identifierHash</code> מראה 11,310</span></label></li>
+<li><label><input type="checkbox"><span>בנינו את חמש הקבוצות, וכל אחת מופיעה בטבלת פעילות</span></label></li>
 </ul>
-<p class="ready">✓ העמודות מוכנות. אפשר לבנות דשבורדים.</p>
+<p class="ready">✓ ההכנה גמורה. אפשר לבנות דשבורדים.</p>
 </div>
 </details>
 
@@ -314,111 +353,154 @@ if [productsWished] &gt; 0 then "שמר במועדפים" else "בלי מועד�
     else if (kind === 'donut') s += '<circle cx="80" cy="35" r="24" fill="none" stroke="' + C.grey + '" stroke-width="13"/><circle cx="80" cy="35" r="24" fill="none" stroke="' + C.blue + '" stroke-width="13" stroke-dasharray="40 151" transform="rotate(-90 80 35)"/><circle cx="80" cy="35" r="24" fill="none" stroke="' + C.violet + '" stroke-width="13" stroke-dasharray="18 151" stroke-dashoffset="-40" transform="rotate(-90 80 35)"/>';
     else if (kind === 'bars') { var h = [38, 52, 26, 44]; for (i = 0; i < 4; i++) s += '<rect x="' + (28 + i * 28) + '" y="' + (62 - h[i]) + '" width="18" height="' + h[i] + '" rx="2" fill="' + (i % 2 ? C.violet : C.blue) + '"/>'; s += '<line x1="20" y1="62" x2="140" y2="62" stroke="' + C.grey + '"/>'; }
     else if (kind === 'stack') { var p = [[34, 10, 8], [28, 14, 10], [38, 6, 8]]; for (i = 0; i < 3; i++) { var x = 36 + i * 34, y = 6; s += '<rect x="' + x + '" y="' + y + '" width="22" height="' + p[i][0] + '" fill="' + C.grey + '"/>'; y += p[i][0]; s += '<rect x="' + x + '" y="' + y + '" width="22" height="' + p[i][1] + '" fill="' + C.blue + '"/>'; y += p[i][1]; s += '<rect x="' + x + '" y="' + y + '" width="22" height="' + p[i][2] + '" fill="' + C.violet + '"/>'; } s += '<line x1="26" y1="62" x2="134" y2="62" stroke="' + C.grey + '"/>'; }
+    else if (kind === 'stk') { var q2 = [[30, 14], [16, 8]]; for (i = 0; i < 2; i++) { var x2 = 50 + i * 40; s += '<rect x="' + x2 + '" y="' + (62 - q2[i][0] - q2[i][1]) + '" width="26" height="' + q2[i][1] + '" fill="' + C.violet + '"/><rect x="' + x2 + '" y="' + (62 - q2[i][0]) + '" width="26" height="' + q2[i][0] + '" fill="' + C.blue + '"/>'; } s += '<line x1="40" y1="62" x2="130" y2="62" stroke="' + C.grey + '"/>'; }
     else if (kind === 'bins') { var b = [52, 34, 18, 8]; for (i = 0; i < 4; i++) s += '<rect x="' + (26 + i * 28) + '" y="' + (62 - b[i]) + '" width="24" height="' + b[i] + '" fill="' + C.blue + '"/>'; s += '<line x1="20" y1="62" x2="140" y2="62" stroke="' + C.grey + '"/>'; }
     else if (kind === 'top') { for (i = 0; i < 6; i++) s += '<rect x="' + (20 + i * 21) + '" y="' + (8 + i * 8) + '" width="14" height="' + (54 - i * 8) + '" fill="' + C.violet + '"/>'; s += '<line x1="14" y1="62" x2="146" y2="62" stroke="' + C.grey + '"/>'; }
     else if (kind === 'scatter') { var pt = [[30, 55], [38, 50], [45, 52], [52, 44], [60, 46], [68, 38], [76, 40], [86, 30], [96, 32], [108, 22], [120, 18], [40, 58], [34, 58], [130, 12]]; pt.forEach(function (q) { s += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="3.2" fill="' + C.blue + '" fill-opacity=".75"/>'; }); s += '<line x1="22" y1="62" x2="140" y2="62" stroke="' + C.grey + '"/><line x1="22" y1="6" x2="22" y2="62" stroke="' + C.grey + '"/>'; }
     return s + '</svg>';
   }
-  var KN = { card: 'כרטיס', donut: 'דונאט', bars: 'עמודות', stack: 'עמודות 100%', bins: 'עמודות של קבוצות', top: 'עמודות Top 10', scatter: 'Scatter' };
+  var KN = { card: 'כרטיס', donut: 'דונאט', bars: 'עמודות', stack: 'עמודות 100%', stk: 'עמודות מחולקות', bins: 'כמה לכל ערך', top: 'Top 10', scatter: 'פיזור' };
+  var PB = { card: 'Card', donut: 'Donut chart', bars: 'Clustered column chart', stack: '100% stacked column chart', stk: 'Stacked column chart', bins: 'Clustered column chart', top: 'Clustered bar chart', scatter: 'Scatter chart' };
+  /* שדות: רק מה שיש בשתי הטבלאות (פרופיל, פעילות), והקבוצות שבונים ב-New group */
+  var TB = {};
+  ['gender', 'hasAnyApp', 'hasIosApp', 'hasAndroidApp', 'hasProfilePicture'].forEach(function (x) { TB[x] = 'פרופיל'; });
+  ['productsSold', 'productsBought', 'productsListed', 'productsWished', 'socialProductsLiked', 'socialNbFollowers', 'daysSinceLastLogin'].forEach(function (x) { TB[x] = 'פעילות'; });
+  ['מכר?', 'קנה?', 'לייק?', 'מועדפים?', 'כמה קנה'].forEach(function (x) { TB[x] = 'קבוצה'; });
+  function f(n) { return '<code>' + n + '</code>' + (TB[n] ? '<small class="tb">' + TB[n] + '</small>' : ''); }
+  function V(n) { return '<b>Visualizations</b> ← <b>' + n + '</b>'; }
+  var CNT = f('identifierHash') + ' ← בחץ: <b>Count</b>';
+  function FV(list) { return '<b>Filters on this visual</b>: ' + list.join(' <b>וגם</b> '); }
+  function FL(n, op, v) { return f(n) + ' <b>' + op + '</b> ' + v; }
+  function SL(n, extra) { return [V('Slicer'), '<b>Field</b> ← ' + f(n)].concat(extra || ['Format ← Slicer settings ← <b>Style: Tile</b> (כפתורים במקום רשימה)']); }
 
   var KINDS = [
     ['card', 'כמה? איזה אחוז?', 'התשובה היא מספר אחד. אין מה לצייר.'],
     ['donut', 'איך זה מתחלק?', 'חלקים של שלם אחד. עד 3–4 חלקים, אחרת הקטנים נעלמים.'],
     ['bars', 'מי יותר?', 'העין משווה גבהים בקלות. גם ממוצע וחציון זה ליד זה.'],
-    ['stack', 'מי יותר, כשהקבוצות בגודל שונה?', 'כל קבוצה מקבלת אותו גובה, והשאלה היא איזה אחוז ממנה. ״רדום/ה״ באפור.'],
-    ['bins', 'כמה עשו 1, 2–5, מעל 20?', 'רואים אם רובם קטנים או גדולים. הקבוצות מהעמודה המחושבת.'],
+    ['stack', 'מי יותר, כשהקבוצות בגודל שונה?', 'כל עמודה = 100%, והשאלה היא איזה חלק ממנה בכל צבע.'],
+    ['stk', 'איך מתחלקים, בשני חתכים ביחד?', 'עמודה לכל קבוצה, מחולקת לפי קבוצה שנייה. ארבע קבוצות בגרף אחד.'],
+    ['bins', 'כמה משתמשים לכל ערך?', 'כמה מכרו 1, 2, 3... רואים אם רובם קטנים או גדולים.'],
     ['top', 'מי הגדולים?', 'רק המובילים, מהגדול לקטן.'],
     ['scatter', 'יותר X הולך יחד עם יותר Y?', 'כל משתמש הוא נקודה. רואים אם יש כיוון, לא מה גורם למה.']
   ];
   document.getElementById('kinds').innerHTML = KINDS.map(function (k) {
-    return '<div>' + svg(k[0]) + '<b>' + KN[k[0]] + '</b><span class="askq">' + k[1] + '</span><p>' + k[2] + '</p></div>';
+    return '<div>' + svg(k[0]) + '<b>' + KN[k[0]] + '</b><span class="pbi">' + PB[k[0]] + '</span><span class="askq">' + k[1] + '</span><p>' + k[2] + '</p></div>';
   }).join('');
 
-  /* who: s = משותפת, a = א׳ מוכרים, b = ב׳ קונים. charts: [סוג, תת-שאלה, למה, שדות] */
+  /* who: s = משותפת, a = א׳, b = ב׳. ch: [סוג, תת-שאלה, למה, צעדים בפאוור BI] */
   var D = [
     { who: 's', q: 'מי הלקוח/ה? נשים וגברים, אפליקציה או אתר', dec: 'למי לכוון את הפרסום, והאם להשיק קודם אפליקציה',
-      kpi: 'כמה משתמשים, ואיזה אחוז מהם נשים ובאפליקציה', sl: 'ימים מהכניסה האחרונה', slWhy: 'משתנה משהו כשמסתכלים רק על מי שנכנס לאחרונה?',
-      ch: [['card', 'כמה נשים וגברים, וכמה באפליקציה?', 'קודם יודעות כמה גדולה כל קבוצה. בלי זה אי אפשר לקרוא את שאר הגרפים.', 'gender · פלטפורמה · ספירת identifierHash'],
-           ['stack', 'איזה אחוז מכל מגדר מוכר, ואיזה קונה?', 'הקבוצות בגודל שונה מאוד, אז משווים באחוזים מתוך כל מגדר.', 'ציר: gender · מקרא: תפקיד'],
-           ['stack', 'אפליקציה מול אתר: מי מוכר ומי קונה?', 'אותה סיבה, בחתך של פלטפורמה.', 'ציר: פלטפורמה · מקרא: תפקיד'],
-           ['bars', 'מוכרות מול מוכרים (הטבלה המשלימה)', 'כאן הטבלה המשלימה נכנסת לדשבורד ומתחברת לראשית.', 'sex · nbsellers · meanproductssold']],
-      trap: ['אם רוב המשתמשים נשים, ברור שרוב המוכרים נשים. אז מה כן אומר משהו: המספר או האחוז?', 'האפליקציה גורמת למכירות, או שמי שמוכר הרבה מוריד אותה?', 'בטבלה המשלימה מספר המוכרים שונה ממה שיצא לכן. למה?'] },
-    { who: 's', q: 'איך נראית הקהילה? כמה באמת פעילים, באיזה תפקיד, ומתי נכנסו לאחרונה', dec: 'כמה משתמשים אפשר ״להעיר״, ועל מי לא לבזבז כסף',
-      kpi: 'איזה אחוז מהמשתמשים פעיל', sl: 'פלטפורמה', slWhy: 'האם באפליקציה התמונה אחרת?',
-      ch: [['donut', 'איך מתחלקים ארבעת התפקידים?', 'חלקים של שלם. אם פרוסה אחת ענקית, מוסיפות לידה עמודות של התפקידים הפעילים בלבד.', 'תפקיד · ספירת identifierHash'],
-           ['stack', 'מתי נכנסו לאחרונה, בכל תפקיד?', 'משווים תפקידים בגודל שונה מאוד, אז באחוזים.', 'ציר: תפקיד · מקרא: קבוצת כניסה'],
-           ['bars', 'כמה ימים עברו מהכניסה האחרונה?', 'חציון, כי בעמודה הזו יש ערך חריג. מצאו אותו.', 'תפקיד · חציון daysSinceLastLogin'],
-           ['card', 'כמה מה״רדומים״ עשו לייק או שמרו פריט?', 'מספר אחד שמראה שגם ב״רדומים״ יש מי שמתעניין.', 'פילטר: תפקיד = רדום/ה · לייק או מועדפים']],
+      kpi: ['כמה משתמשים יש בסך הכול', [V('Card'), '<b>Fields</b> ← ' + CNT]],
+      sl: ['daysSinceLastLogin', 'משתנה משהו כשמסתכלים רק על מי שנכנס לאחרונה?', SL('daysSinceLastLogin', ['נפתח סרגל עם שתי תיבות. כותבות <b>0</b> בראשונה ו-<b>30</b> בשנייה = רק מי שנכנס בחודש האחרון', 'מוחקות את המספרים = רואות את כולם'])],
+      ch: [['donut', 'כמה נשים וכמה גברים?', 'חלקים של שלם אחד.', [V('Donut chart'), '<b>Legend</b> ← ' + f('gender'), '<b>Values</b> ← ' + CNT, 'Format ← Detail labels ← Label contents: <b>Percent of total</b>']],
+           ['stack', 'איזה אחוז מכל מגדר מכר?', 'הקבוצות בגודל שונה מאוד, אז כל עמודה = 100%.', [V('100% stacked column chart'), '<b>X-axis</b> ← ' + f('gender'), '<b>Y-axis</b> ← ' + CNT, '<b>Legend</b> ← ' + f('מכר?')]],
+           ['stack', 'איזה אחוז מכל מגדר קנה?', 'אותה שאלה, לצד הקונים.', [V('100% stacked column chart'), '<b>X-axis</b> ← ' + f('gender'), '<b>Y-axis</b> ← ' + CNT, '<b>Legend</b> ← ' + f('קנה?')]],
+           ['stack', 'אפליקציה מול אתר: מי קונה יותר?', 'אותה דרך, בחתך של אפליקציה. אפשר גם עם מכר? ב-Legend.', [V('100% stacked column chart'), '<b>X-axis</b> ← ' + f('hasAnyApp') + ' (True = יש אפליקציה)', '<b>Y-axis</b> ← ' + CNT, '<b>Legend</b> ← ' + f('קנה?')]]],
+      trap: ['אם רוב המשתמשים נשים, ברור שרוב המוכרים נשים. אז מה כן אומר משהו: המספר או האחוז?', 'האפליקציה גורמת לקנייה, או שמי שקונה הרבה מוריד אותה?'] },
+
+    { who: 's', q: 'איך נראית הקהילה? כמה באמת פעילים, ומתי נכנסו לאחרונה', dec: 'כמה משתמשים אפשר ״להעיר״, ועל מי לא לבזבז כסף',
+      kpi: ['כמה לא מכרו ולא קנו, מול כמה יש בסך הכול', [V('Card') + ' (שני כרטיסים)', 'בשניהם: <b>Fields</b> ← ' + CNT, 'רק בכרטיס השני: ' + FV([FL('productsSold', 'is', '0'), FL('productsBought', 'is', '0')])]],
+      sl: ['hasAnyApp', 'באפליקציה התמונה אחרת?', SL('hasAnyApp')],
+      ch: [['stk', 'מכרו? קנו? איך מתחלקים כל המשתמשים', 'עמודה למי שמכר ועמודה למי שלא, וכל אחת מחולקת לפי קנייה. ארבע קבוצות בגרף אחד.', [V('Stacked column chart'), '<b>X-axis</b> ← ' + f('מכר?'), '<b>Y-axis</b> ← ' + CNT, '<b>Legend</b> ← ' + f('קנה?'), 'Format ← <b>Data labels: On</b>']],
+           ['bars', 'כמה ימים עברו מהכניסה האחרונה, בכל קבוצה?', 'חציון, כי בעמודה הזו יש ערך חריג. מצאו אותו: כרטיס עם Max.', [V('Clustered column chart'), '<b>X-axis</b> ← ' + f('מכר?'), '<b>Legend</b> ← ' + f('קנה?'), '<b>Y-axis</b> ← ' + f('daysSinceLastLogin') + ' ← בחץ: <b>Median</b>']],
+           ['card', 'מי שלא מכר ולא קנה: כמה עשו לייק?', 'מראה שגם ב״רדומים״ יש מי שמתעניין.', [V('Card'), '<b>Fields</b> ← ' + CNT, FV([FL('productsSold', 'is', '0'), FL('productsBought', 'is', '0'), FL('socialProductsLiked', 'is greater than', '0')])]],
+           ['card', 'וכמה מהם שמרו פריט במועדפים?', 'אותו דבר, עם מועדפים.', [V('Card'), '<b>Fields</b> ← ' + CNT, FV([FL('productsSold', 'is', '0'), FL('productsBought', 'is', '0'), FL('productsWished', 'is greater than', '0')])]]],
       trap: ['מי שעשה הרבה לייקים ולא קנה ולא מכר, הוא באמת רדום? איך תגדירו, ומה זה משנה לרועי?', 'מה הערך הכי גבוה ב-daysSinceLastLogin? כמה שנים זה? מה הוא עושה לממוצע?'] },
+
     { who: 'a', q: 'מבנה המכירות: מעט מוכרים גדולים, או הרבה קטנים?', dec: 'לטפח כמה ״מוכרות-על״, או לגייס הרבה מוכרים קטנים',
-      kpi: 'כמה פריטים מוכר/ת טיפוסי/ת (חציון)', sl: 'מגדר', slWhy: 'המבנה דומה אצל נשים ואצל גברים?', filter: 'מוכרים בלבד: productsSold גדול מ-0',
-      ch: [['bins', 'כמה מוכרים מכרו 1 / 2–5 / 6–20 / מעל 20?', 'רואים אם רוב המוכרים קטנים.', 'קבוצת מכירות · ספירה'],
-           ['top', 'מי עשרת המוכרים הגדולים?', 'רואים את הגדולים, ועד כמה הם גדולים מהשאר.', 'identifierHash · productsSold · Top N = 10'],
-           ['card', 'איזה חלק מכל הפריטים מכרו עשרת הגדולים?', 'עונה ישר על ״מעט גדולים או הרבה קטנים״. שני כרטיסים: הסך הכול, והסכום של העשרה.', 'סכום productsSold'],
-           ['card', 'מוכר/ת ״רגיל/ה״: ממוצע או חציון?', 'שני כרטיסים זה ליד זה. ההבדל ביניהם הוא חלק מהתשובה.', 'ממוצע וחציון productsSold']],
-      trap: ['מה קורה לממוצע בלי המוכרת הכי גדולה?', 'בגרף Top 10, ״אחוז מהסך הכול״ מחושב רק מתוך העשרה. לכן את החלק שלהם מחשבים בכרטיסים.'] },
+      page: FL('productsSold', 'is greater than', '0') + ' (רק מוכרים)',
+      kpi: ['כמה פריטים מוכר/ת טיפוסי/ת (חציון)', [V('Card'), '<b>Fields</b> ← ' + f('productsSold') + ' ← בחץ: <b>Median</b>']],
+      sl: ['gender', 'המבנה דומה אצל נשים ואצל גברים?', SL('gender')],
+      ch: [['bins', 'כמה מוכרים מכרו 1, 2, 3... פריטים?', 'כמה משתמשים לכל ערך. רואים אם רובם קטנים.', [V('Clustered column chart'), '<b>X-axis</b> ← ' + f('productsSold'), '<b>Y-axis</b> ← ' + CNT, FV([FL('productsSold', 'is less than or equal to', '30')]) + ' (כדי שאפשר יהיה לקרוא. את הגדולים רואים בגרף הבא)']],
+           ['top', 'מי עשרת המוכרים הגדולים?', 'רק המובילים, מהגדול לקטן.', [V('Clustered bar chart'), '<b>Y-axis</b> ← ' + f('identifierHash'), '<b>X-axis</b> ← ' + f('productsSold') + ' (Sum)', '<b>Filters on this visual</b> ← ' + f('identifierHash') + ' ← Filter type: <b>Top N</b> ← Show items: <b>Top 10</b> ← By value: גוררות ' + f('productsSold') + ' ← <b>Apply filter</b>']],
+           ['card', 'איזה חלק מכל הפריטים מכרו עשרת הגדולים?', 'שני כרטיסים: הסכום של כולם, והסכום של העשרה.', [V('Card') + ' (שני כרטיסים)', 'בשניהם: <b>Fields</b> ← ' + f('productsSold') + ' (Sum)', 'רק בשני: Filters on this visual ← ' + f('identifierHash') + ' ← <b>Top N</b> ← Top 10 ← By value: ' + f('productsSold')]],
+           ['card', 'ממוצע, ליד החציון שב-KPI', 'ההבדל בין שניהם הוא חלק מהתשובה.', [V('Card'), '<b>Fields</b> ← ' + f('productsSold') + ' ← בחץ: <b>Average</b>']]],
+      trap: ['מה קורה לממוצע בלי המוכרת הכי גדולה? (נסו: פילטר productsSold is less than הערך שלה)', 'בגרף Top 10, ״אחוז מהסך הכול״ מחושב רק מתוך העשרה. לכן משווים בשני כרטיסים.'] },
+
     { who: 'a', q: 'המלאי של המוכרים: מה מוצע עכשיו, ומה כבר נמכר?', dec: 'האם לעודד מוכרים להעלות עוד פריטים',
-      kpi: 'איזה אחוז מהמוכרים לא מציע כרגע כלום', sl: 'מגדר', slWhy: 'יש הבדל במלאי בין נשים לגברים?',
-      ch: [['scatter', 'יותר מוצע הולך יחד עם יותר נמכר?', 'שני מספרים לכל מוכר/ת. בודקות אם הנקודות עולות יחד.', 'productsListed מול productsSold · מוכרים בלבד'],
-           ['card', 'כמה מציעים פריטים, ועוד לא מכרו אף אחד?', 'אלה המוכרים ״בדרך״, שאפשר לעזור להם.', 'productsListed > 0 · productsSold = 0'],
-           ['bars', 'כמה מוצע, לפי תפקיד?', 'חציון, כדי שמוכרת אחת עם המון פריטים לא תסתיר את השאר.', 'תפקיד · חציון productsListed']],
+      kpi: ['כמה מוכרים לא מציעים כרגע כלום, מול כמה מוכרים יש', [V('Card') + ' (שני כרטיסים)', 'בשניהם: <b>Fields</b> ← ' + CNT + ', ו-' + FV([FL('productsSold', 'is greater than', '0')]), 'רק בשני, עוד פילטר: ' + FL('productsListed', 'is', '0')]],
+      sl: ['gender', 'יש הבדל במלאי בין נשים לגברים?', SL('gender')],
+      ch: [['scatter', 'יותר מוצע הולך יחד עם יותר נמכר?', 'שני מספרים לכל מוכר/ת. בודקות אם הנקודות עולות יחד.', [V('Scatter chart'), '<b>Values</b> ← ' + f('identifierHash') + ' (נקודה לכל משתמש)', '<b>X-axis</b> ← ' + f('productsListed'), '<b>Y-axis</b> ← ' + f('productsSold'), FV([FL('productsSold', 'is greater than', '0')])]],
+           ['card', 'כמה מציעים פריטים, ועוד לא מכרו אף אחד?', 'אלה המוכרים ״בדרך״, שאפשר לעזור להם.', [V('Card'), '<b>Fields</b> ← ' + CNT, FV([FL('productsListed', 'is greater than', '0'), FL('productsSold', 'is', '0')])]],
+           ['bars', 'כמה פריטים מוצעים: מי שמכר מול מי שלא?', 'חציון, כדי שמוכרת אחת עם המון פריטים לא תסתיר את השאר.', [V('Clustered column chart'), '<b>X-axis</b> ← ' + f('מכר?'), '<b>Y-axis</b> ← ' + f('productsListed') + ' ← בחץ: <b>Median</b>', FV([FL('productsListed', 'is greater than', '0')]) + ' (רק מי שמציע משהו)']]],
       trap: ['productsListed הוא מה שמוצע היום, ו-productsSold כל מה שנמכר אי פעם. מוכרת שמכרה הכול, איפה היא בגרף?', 'מה זה אומר על ״יותר מוצע = יותר נמכר״?'] },
+
     { who: 'a', q: 'נוכחות חברתית: עוקבים ותמונת פרופיל הולכים יחד עם מכירות?', dec: 'האם להשקיע בפיצ׳רים חברתיים (עוקבים, תמונת פרופיל)',
-      kpi: 'איזה אחוז מהמשתמשים עם מספר העוקבים הכי נפוץ', sl: 'מגדר', slWhy: 'הקשר דומה אצל נשים ואצל גברים?',
-      ch: [['bins', 'כמה עוקבים יש לרוב המשתמשים?', 'כמה משתמשים לכל מספר עוקבים. קודם מבינות מה ״רגיל״ בעמודה.', 'socialNbFollowers · ספירה'],
-           ['bars', 'יש למוכרים יותר עוקבים?', 'ממוצע וגם חציון לפי תפקיד. אם שניהם מספרים אותו סיפור, אפשר לסמוך עליו.', 'תפקיד · socialNbFollowers'],
-           ['stack', 'עם תמונת פרופיל מול בלי: איך מתחלקים התפקידים?', 'שתי קבוצות בגודל שונה מאוד, אז באחוזים.', 'ציר: hasProfilePicture · מקרא: תפקיד'],
-           ['scatter', 'יותר עוקבים הולך יחד עם יותר מכירות?', 'כל מוכר/ת היא נקודה.', 'socialNbFollowers מול productsSold · מוכרים בלבד']],
-      trap: ['למה לכמעט כולם יש אותו מספר עוקבים? מה זה אומר על משתמש חדש?', 'מה בא קודם: עוקבים ואז מכירות, או מכירות ואז עוקבים?', 'כמה משתמשים יש בקבוצה ״בלי תמונה״? מספיק כדי להגיד משהו?'] },
+      kpi: ['מספר העוקבים הטיפוסי (חציון)', [V('Card'), '<b>Fields</b> ← ' + f('socialNbFollowers') + ' ← בחץ: <b>Median</b>']],
+      sl: ['gender', 'הקשר דומה אצל נשים ואצל גברים?', SL('gender')],
+      ch: [['bins', 'כמה עוקבים יש לרוב המשתמשים?', 'כמה משתמשים לכל מספר עוקבים. קודם מבינות מה ״רגיל״.', [V('Clustered column chart'), '<b>X-axis</b> ← ' + f('socialNbFollowers'), '<b>Y-axis</b> ← ' + CNT, FV([FL('socialNbFollowers', 'is less than or equal to', '30')])]],
+           ['bars', 'יש למי שמכר יותר עוקבים?', 'ממוצע וגם חציון. אם שניהם מספרים אותו סיפור, אפשר לסמוך עליו.', [V('Clustered column chart'), '<b>X-axis</b> ← ' + f('מכר?'), '<b>Y-axis</b> ← ' + f('socialNbFollowers') + ' ← בחץ: <b>Average</b>', 'גוררות שוב את ' + f('socialNbFollowers') + ' ל-Y-axis ← בחץ: <b>Median</b>']],
+           ['stack', 'עם תמונת פרופיל מול בלי: מי מכר?', 'שתי קבוצות בגודל שונה מאוד, אז כל עמודה = 100%.', [V('100% stacked column chart'), '<b>X-axis</b> ← ' + f('hasProfilePicture'), '<b>Y-axis</b> ← ' + CNT, '<b>Legend</b> ← ' + f('מכר?')]],
+           ['scatter', 'יותר עוקבים הולך יחד עם יותר מכירות?', 'כל מוכר/ת היא נקודה.', [V('Scatter chart'), '<b>Values</b> ← ' + f('identifierHash'), '<b>X-axis</b> ← ' + f('socialNbFollowers'), '<b>Y-axis</b> ← ' + f('productsSold'), FV([FL('productsSold', 'is greater than', '0')])]]],
+      trap: ['למה לכמעט כולם יש אותו מספר עוקבים? מה זה אומר על משתמש חדש?', 'מה בא קודם: עוקבים ואז מכירות, או מכירות ואז עוקבים?', 'כמה משתמשים יש בלי תמונה (כרטיס)? מספיק כדי להגיד משהו?'] },
+
     { who: 'b', q: 'מלייק לקנייה: מי מתעניין, ומי באמת קונה?', dec: 'על מי לכוון תזכורות והטבות, כדי להפוך מתעניינים לקונים',
-      kpi: 'כמה ״כמעט קונים״: לייק או מועדפים, ואף קנייה', sl: 'פלטפורמה', slWhy: 'באפליקציה יותר לייקים הופכים לקנייה?',
-      ch: [['bars', 'מי שעשה לייק קונה יותר?', 'אחוז הקונים, עם לייק ובלי. באחוזים, כי הקבוצות בגודל שונה.', 'לייק כן/לא · אחוז productsBought > 0'],
-           ['bars', 'ומי ששמר במועדפים?', 'אותה שאלה, עם עמודה אחרת. מה חזק יותר?', 'מועדפים כן/לא · אחוז קונים'],
-           ['bins', 'מתי ה״כמעט קונים״ נכנסו לאחרונה?', 'מי מהם עוד ״חם״, ושווה לפנות אליו.', 'פילטר: כמעט קונים · קבוצת כניסה']],
-      trap: ['מצאו את המשתמשת עם הכי הרבה מועדפים. כמה מכל המועדפים הם שלה?', 'אתן קובעות מה זה ״לאחרונה״: 30 יום? 90? מה משתנה ברשימה?'] },
+      kpi: ['כמה עשו לייק ולא קנו אף פעם (״כמעט קונים״)', [V('Card'), '<b>Fields</b> ← ' + CNT, FV([FL('socialProductsLiked', 'is greater than', '0'), FL('productsBought', 'is', '0')])]],
+      sl: ['hasAnyApp', 'באפליקציה יותר לייקים הופכים לקנייה?', SL('hasAnyApp')],
+      ch: [['stack', 'מי שעשה לייק קונה יותר?', 'כל עמודה = 100%, ורואים איזה חלק ממנה קנה.', [V('100% stacked column chart'), '<b>X-axis</b> ← ' + f('לייק?'), '<b>Y-axis</b> ← ' + CNT, '<b>Legend</b> ← ' + f('קנה?')]],
+           ['stack', 'ומי ששמר במועדפים?', 'אותה שאלה, עם מועדפים. מה חזק יותר?', [V('100% stacked column chart'), '<b>X-axis</b> ← ' + f('מועדפים?'), '<b>Y-axis</b> ← ' + CNT, '<b>Legend</b> ← ' + f('קנה?')]],
+           ['card', 'כמה מה״כמעט קונים״ נכנסו בחודש האחרון?', 'מי מהם עוד ״חם״, ושווה לפנות אליו.', [V('Card'), '<b>Fields</b> ← ' + CNT, FV([FL('socialProductsLiked', 'is greater than', '0'), FL('productsBought', 'is', '0'), FL('daysSinceLastLogin', 'is less than or equal to', '30')]), 'נסו גם 90 במקום 30. מה משתנה?']]],
+      trap: ['מצאו את המשתמשת עם הכי הרבה מועדפים (כרטיס עם Max). כמה מכל המועדפים הם שלה?', 'אתן קובעות מה זה ״לאחרונה״: 30 יום? 90? מה משתנה?'] },
+
     { who: 'b', q: 'נאמנות: מי קונה שוב, ומי רק פעם אחת?', dec: 'במה להשקיע כדי שקונה יחזור',
-      kpi: 'איזה אחוז מהקונים קנה יותר מפעם אחת', sl: 'מגדר', slWhy: 'נשים וגברים חוזרים באותה מידה?', filter: 'קונים בלבד: productsBought גדול מ-0',
-      ch: [['bins', 'כמה קנו 1 / 2–5 / 6 ומעלה?', 'רואים את כל הטווח, לא רק ״פעם אחת או יותר״.', 'קבוצת קניות · ספירה'],
-           ['bars', 'מה מבדיל את מי שחוזר: לייקים, מועדפים, כניסה?', 'חציון, כי יש קונים חריגים. קנה 1 מול 2 ומעלה.', 'חציון socialProductsLiked · productsWished · daysSinceLastLogin'],
-           ['stack', 'מי שחוזר משתמש יותר באפליקציה?', 'שתי קבוצות בגודל שונה, אז באחוזים.', 'ציר: קנה 1 / 2+ · מקרא: פלטפורמה']],
-      trap: ['״קנה 2 פריטים״ זה בהכרח ״חזר״? אולי קנה שניים באותו יום.', 'מי זה הקונה שקנה הכי הרבה: לקוח רגיל, או אולי חנות?'] },
+      page: FL('productsBought', 'is greater than', '0') + ' (רק קונים)',
+      kpi: ['כמה קנו 2 פריטים ומעלה, מול כמה קונים יש', [V('Card') + ' (שני כרטיסים)', 'בשניהם: <b>Fields</b> ← ' + CNT, 'רק בשני: ' + FV([FL('productsBought', 'is greater than or equal to', '2')])]],
+      sl: ['gender', 'נשים וגברים חוזרים באותה מידה?', SL('gender')],
+      ch: [['bins', 'כמה קונים קנו 1, 2, 3... פריטים?', 'כמה משתמשים לכל ערך.', [V('Clustered column chart'), '<b>X-axis</b> ← ' + f('productsBought'), '<b>Y-axis</b> ← ' + CNT, FV([FL('productsBought', 'is less than or equal to', '20')])]],
+           ['bars', 'מה מבדיל את מי שחוזר: לייקים ומועדפים?', 'חציון, כי יש קונים חריגים.', [V('Clustered column chart'), '<b>X-axis</b> ← ' + f('כמה קנה'), '<b>Y-axis</b> ← ' + f('socialProductsLiked') + ' ← בחץ: <b>Median</b>', 'ועוד ב-Y-axis: ' + f('productsWished') + ' ← בחץ: <b>Median</b>']],
+           ['bars', 'מי שחוזר נכנס לאחרונה?', 'בגרף נפרד, כי הימים בסדר גודל אחר מהלייקים.', [V('Clustered column chart'), '<b>X-axis</b> ← ' + f('כמה קנה'), '<b>Y-axis</b> ← ' + f('daysSinceLastLogin') + ' ← בחץ: <b>Median</b>']],
+           ['stack', 'מי שחוזר משתמש יותר באפליקציה?', 'שתי קבוצות בגודל שונה, אז כל עמודה = 100%.', [V('100% stacked column chart'), '<b>X-axis</b> ← ' + f('כמה קנה'), '<b>Y-axis</b> ← ' + CNT, '<b>Legend</b> ← ' + f('hasAnyApp')]]],
+      trap: ['״קנה 2 פריטים״ זה בהכרח ״חזר״? אולי קנה שניים באותו יום.', 'מי זה הקונה שקנה הכי הרבה (Max): לקוח רגיל, או אולי חנות?'] },
+
     { who: 'b', q: 'מקונה למוכרת: האם הלולאה של יד שנייה קורית?', dec: 'האם לעודד קונים להתחיל גם למכור',
-      kpi: 'איזה אחוז מהקונים גם מוכר', sl: 'פלטפורמה', slWhy: 'הלולאה קורית יותר באפליקציה?', filter: 'קונים בלבד',
-      ch: [['donut', 'איזה חלק מהקונים גם מוכר?', 'שני חלקים של שלם אחד: ״קונה״ מול ״גם וגם״.', 'תפקיד (קונה / גם וגם)'],
-           ['bars', 'מי חוזר לקנות יותר?', 'אחוז שקנו 2 ומעלה, לפי תפקיד. באחוזים.', 'תפקיד · אחוז productsBought ≥ 2'],
-           ['bars', 'מי פעיל יותר?', 'חציון לייקים וימים מהכניסה, כי יש משתמשים חריגים.', 'תפקיד · חציון socialProductsLiked · daysSinceLastLogin']],
-      trap: ['״גם וגם״ היא קבוצה קטנה. כמה הם, ומול מה משווים כדי לדעת אם זה הרבה?', 'מה בא קודם: קנייה או מכירה? הנתונים יכולים לענות על זה?'] }
+      page: FL('productsBought', 'is greater than', '0') + ' (רק קונים)',
+      kpi: ['כמה מהקונים גם מכרו, מול כמה קונים יש', [V('Card') + ' (שני כרטיסים)', 'בשניהם: <b>Fields</b> ← ' + CNT, 'רק בשני: ' + FV([FL('productsSold', 'is greater than', '0')])]],
+      sl: ['hasAnyApp', 'הלולאה קורית יותר באפליקציה?', SL('hasAnyApp')],
+      ch: [['donut', 'איזה חלק מהקונים גם מוכר?', 'שני חלקים של שלם אחד.', [V('Donut chart'), '<b>Legend</b> ← ' + f('מכר?'), '<b>Values</b> ← ' + CNT, 'Format ← Detail labels ← <b>Percent of total</b>']],
+           ['stack', 'מי חוזר לקנות יותר?', 'כל עמודה = 100%, ורואים איזה חלק קנה 2 ומעלה.', [V('100% stacked column chart'), '<b>X-axis</b> ← ' + f('מכר?'), '<b>Y-axis</b> ← ' + CNT, '<b>Legend</b> ← ' + f('כמה קנה')]],
+           ['bars', 'מי עושה יותר לייקים?', 'חציון, כי יש משתמשים חריגים.', [V('Clustered column chart'), '<b>X-axis</b> ← ' + f('מכר?'), '<b>Y-axis</b> ← ' + f('socialProductsLiked') + ' ← בחץ: <b>Median</b>']],
+           ['bars', 'מי נכנס לאחרונה?', 'חציון הימים מהכניסה האחרונה.', [V('Clustered column chart'), '<b>X-axis</b> ← ' + f('מכר?'), '<b>Y-axis</b> ← ' + f('daysSinceLastLogin') + ' ← בחץ: <b>Median</b>']]],
+      trap: ['מי שגם קנה וגם מכר היא קבוצה קטנה. כמה הם, ומול מה משווים כדי לדעת אם זה הרבה?', 'מה בא קודם: קנייה או מכירה? הנתונים יכולים לענות על זה?'] }
   ];
   var WHO = { s: ['pill', 'משותפת'], a: ['pill a', 'א׳ · צד המוכרים'], b: ['pill b', 'ב׳ · צד הקונים'] };
+  function ol(a) { return '<ol class="how">' + a.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol>'; }
 
   var chips = [], cards = [];
-  chips.push('<a class="chip" href="#cols" data-for="cols"><span class="k">0</span><span class="t">העמודות המחושבות</span><span class="bar"><i></i></span></a>');
+  chips.push('<a class="chip" href="#prep" data-for="prep"><span class="k">0</span><span class="t">הכנה בפאוור BI</span><span class="bar"><i></i></span></a>');
   D.forEach(function (d, n) {
     var id = 'd' + (n + 1), w = WHO[d.who];
     chips.push('<a class="chip" href="#' + id + '" data-for="' + id + '"><span class="k">' + (n + 1) + '</span><span class="t">' + d.q.split(/[?:]/)[0] + '</span><span class="bar"><i></i></span></a>');
     var tiles = d.ch.map(function (c, i) {
       return '<div class="tile"><span class="st"><i>' + (i + 1) + '</i>' + c[1] + '</span>' + svg(c[0]) + '<span class="kind">' + KN[c[0]] + '</span></div>';
     }).join('');
-    var rows = d.ch.map(function (c, i) {
-      return '<tr><td>' + (i + 1) + '</td><td><b>' + KN[c[0]] + '</b><br>' + c[2] + '</td><td class="cols" dir="auto">' + c[3] + '</td></tr>';
+    var steps = d.ch.map(function (c, i) {
+      return '<div class="stepbox"><h4><i>' + (i + 1) + '</i>' + c[1] + '</h4><p class="whyp"><b>' + KN[c[0]] + ':</b> ' + c[2] + '</p>' + ol(c[3]) + '</div>';
     }).join('');
-    var checks = ['כל גרף עם תת-שאלה בכותרת, ו-n'].concat(d.ch.map(function (c, i) { return 'גרף ' + (i + 1) + ': ' + c[1]; }), ['כרטיס KPI וסלייסר ' + d.sl, 'יש לנו תשובה ל״לחשוב לפני שמציגות״']);
+    var checks = ['פילטר הדף, KPI וסלייסר ' + d.sl[0]].concat(d.ch.map(function (c, i) { return 'גרף ' + (i + 1) + ': ' + c[1]; }), ['לכל גרף כותרת עם התת-שאלה', 'יש לנו תשובה ל״לחשוב לפני שמציגות״']);
+    if (!d.page) checks[0] = 'KPI וסלייסר ' + d.sl[0];
     cards.push('<details class="card" id="' + id + '"><summary><span class="badge">' + (n + 1) + '</span><span class="ttl">' + d.q + '<small>' + w[1] + '</small></span><span class="prog"><span class="t"></span><span class="bar"><i></i></span></span></summary><div class="body">' +
-      '<div class="tags"><span class="' + w[0] + '">' + w[1] + '</span><span class="pill f">סלייסר: ' + d.sl + '</span></div>' +
+      '<div class="tags"><span class="' + w[0] + '">' + w[1] + '</span><span class="pill f">סלייסר: ' + d.sl[0] + '</span></div>' +
       '<p class="dec"><b>ההחלטה של רועי:</b> ' + d.dec + '.</p>' +
       '<h3>ככה הדשבורד ייראה <span class="tag ex">שרטוט</span></h3>' +
-      '<div class="screen"><div class="scr-top"><span class="q">' + d.q + '</span><span class="slicer">' + d.sl + '</span></div>' +
-      '<div class="scr-kpi"><span class="big">?</span><span class="lbl"><b>KPI:</b> ' + d.kpi + '<small>n = ? משתמשים</small></span></div>' +
+      '<div class="screen"><div class="scr-top"><span class="q">' + d.q + '</span><span class="slicer">' + d.sl[0] + '</span></div>' +
+      '<div class="scr-kpi"><span class="big">?</span><span class="lbl"><b>KPI:</b> ' + d.kpi[0] + '</span></div>' +
       '<div class="scr-grid">' + tiles + '</div>' +
-      (d.filter ? '<p class="scr-filter"><b>פילטר על כל הדף:</b> <span dir="auto">' + d.filter + '</span></p>' : '') + '</div>' +
-      '<h3>למה דווקא הגרפים האלה</h3><table class="why"><tr><th>#</th><th>הגרף, ולמה</th><th>שדות</th></tr>' + rows + '</table>' +
-      '<p><b>למה הסלייסר ' + d.sl + ':</b> ' + d.slWhy + '</p>' +
+      (d.page ? '<p class="scr-filter"><b>פילטר על כל הדף:</b> ' + d.page + '</p>' : '') + '</div>' +
+      '<h3>בונות בפאוור BI, צעד אחר צעד <span class="tag ck">מה לבחור</span></h3>' +
+      (d.page ? '<div class="stepbox page"><h4><i>📄</i>קודם: פילטר על כל הדף</h4>' + ol(['לוחצות על רקע ריק בדף (לא על גרף)', '<b>Filters on this page</b> ← ' + d.page]) + '</div>' : '') +
+      '<div class="stepbox kpi"><h4><i>★</i>KPI: ' + d.kpi[0] + '</h4>' + ol(d.kpi[1]) + '</div>' +
+      steps +
+      '<div class="stepbox sl"><h4><i>☰</i>סלייסר: ' + f(d.sl[0]) + '</h4><p class="whyp"><b>למה:</b> ' + d.sl[1] + '</p>' + ol(d.sl[2]) + '</div>' +
       '<div class="trap"><b>לחשוב לפני שמציגות</b><ul>' + d.trap.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div>' +
       '<h3>בנינו <span class="tag ck">✓ נשמר בדפדפן</span></h3><ul class="check">' + checks.map(function (t) { return '<li><label><input type="checkbox"><span>' + t + '</span></label></li>'; }).join('') + '</ul>' +
       '<p class="ready">✓ הדשבורד מוכן. אפשר להראות למורה.</p></div></details>');
   });
+
   document.getElementById('chips').innerHTML = chips.join('');
   document.getElementById('main').insertAdjacentHTML('beforeend', cards.join(''));
+
+  /* שם בעברית בתוך code (כמו מכר?) מוצג מימין לשמאל, אחרת סימן השאלה קופץ להתחלה */
+  [].forEach.call(document.querySelectorAll('code'), function (c) { if (/[\u0590-\u05FF]/.test(c.textContent)) c.dir = 'rtl'; });
 
   /* טווחים כמו 2–5 מתהפכים בעברית ל-5–2. עוטפים אותם ב-bdi משמאל לימין (לא בתוך קוד) */
   var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
@@ -431,7 +513,7 @@ if [productsWished] &gt; 0 then "שמר במועדפים" else "בלי מועד�
   });
 
   /* סימונים ב-localStorage, כמו ב״בודקות את הפרק״ */
-  var KEY = 'tichnun-fashion-v1', saved = {};
+  var KEY = 'tichnun-fashion-v2', saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { saved = {}; }
   var all = [].slice.call(document.querySelectorAll('details.card'));
   function count(card) {
