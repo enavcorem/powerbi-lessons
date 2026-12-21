@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>יד שנייה בבריטניה: תכנון הדשבורדים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=Secular+One&display=swap">
+<style>
+/* העיצוב הועתק מ-avoda.html (בודקות את הפרק). דף עצמאי (לא תלוי ב-style.css של האתר), בצבעי המגמה כמו אתר המגמה:
+   באנר כחול-סגול, Secular One לכותרות, IBM Plex Sans Hebrew לטקסט.
+   המקור לתבנית: מידע ונתונים - יב - תשפז\תבנית עבודה כתובה\_build\content.mjs (9.12).
+   התבנית לא חוזרת על מה שכתוב כאן, וכאן לא חוזרים על השורות הכחולות שבתבנית. */
+:root {
+  --bg: #f4f5fc; --surface: #fff; --ink: #1b1f3b; --muted: #5c6285; --line: #dde0f0;
+  --shadow: 0 2px 10px rgba(40, 44, 110, .09);
+  --brand-a: #2c3aa8; --brand-b: #6a43c9; --mid: #4a3fbd;
+  --blue: #2f5bd0; --blue-soft: #e7edfd; --violet: #6a43c9; --violet-soft: #efe9fc;
+  --ok: #18795f; --ok-soft: #e0f3ec; --no: #b0386f; --no-soft: #fbe9f2;
+  --display: "Secular One", "Rubik", Arial, sans-serif;
+  --body: "IBM Plex Sans Hebrew", "Assistant", "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16.5px; line-height: 1.65; }
+a { color: var(--blue); }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+/* ===== הבאנר ===== */
+.mast { position: relative; overflow: hidden; color: #fff; padding: 34px 0 64px;
+  background: linear-gradient(120deg, var(--brand-a) 0%, var(--mid) 55%, var(--brand-b) 100%); }
+.mast::after { content: ""; position: absolute; inset: auto 0 0; height: 60%; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.16) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.16) 1px, transparent 1px);
+  background-size: 72px 26px; -webkit-mask-image: linear-gradient(to top, #000, transparent); mask-image: linear-gradient(to top, #000, transparent); }
+.mast .wrap { position: relative; z-index: 1; }
+.eyebrow { margin: 0 0 6px; color: #d9dcff; font-weight: 600; font-size: .85rem; letter-spacing: .04em; }
+.eyebrow a { color: inherit; }
+.mast h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2.3rem, 6vw, 3.5rem); line-height: 1.05; margin: 0; }
+.mast .sub { margin: 12px 0 0; color: rgba(255,255,255,.9); font-size: 1.1rem; max-width: 46ch; }
+
+/* ===== איך זה עובד: שלושה צעדים שעולים על הבאנר ===== */
+.steps { list-style: none; margin: -40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; position: relative; z-index: 2; }
+.steps li { background: var(--surface); border-radius: 10px; box-shadow: var(--shadow); padding: 14px 16px; border-top: 4px solid var(--blue); }
+.steps li:nth-child(2) { border-top-color: var(--mid); }
+.steps li:nth-child(3) { border-top-color: var(--violet); }
+.steps b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.15rem; }
+.steps span { color: var(--muted); font-size: .93rem; }
+.steps .num { display: inline-block; color: var(--violet); font-family: var(--display); margin-inline-end: 4px; }
+
+.note { margin: 18px 0 0; background: var(--violet-soft); border-radius: 10px; padding: 12px 16px; font-size: .95rem; }
+.note b { color: var(--violet); }
+
+/* ===== סרגל הפרקים, עם התקדמות ===== */
+.nav { margin: 26px 0 6px; }
+.nav h2, .sec-h { font-family: var(--display); font-weight: 400; font-size: 1.35rem; margin: 0 0 10px; }
+.chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+@media (max-width: 620px) { .chips { grid-template-columns: repeat(2, 1fr); } }
+.chip { display: block; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px 9px; box-shadow: var(--shadow); transition: transform .12s, border-color .12s; }
+.chip:hover, .chip:focus-visible { transform: translateY(-2px); border-color: var(--blue); }
+.chip .k { font-family: var(--display); color: var(--blue); font-size: 1.05rem; }
+.chip .t { display: block; font-size: .88rem; font-weight: 600; line-height: 1.3; min-height: 2.3em; }
+.bar { display: block; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin-top: 6px; }
+.bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--brand-a), var(--brand-b)); transition: width .25s; }
+.chip.done { border-color: var(--ok); background: var(--ok-soft); }
+.chip.done .bar i { background: var(--ok); }
+.chip.done .k::after { content: " ✓"; color: var(--ok); }
+
+.tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.tools button { font: inherit; font-size: .88rem; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 999px; padding: 4px 14px; }
+.tools button:hover { color: var(--blue); border-color: var(--blue); }
+
+/* ===== הכרטיסים ===== */
+.card { background: var(--surface); border-radius: 12px; box-shadow: var(--shadow); margin: 14px 0; overflow: hidden; scroll-margin-top: 14px; border: 1px solid var(--line); }
+.card > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 14px; padding: 14px 18px; }
+.card > summary::-webkit-details-marker { display: none; }
+.card[open] > summary { background: linear-gradient(120deg, var(--blue-soft), var(--violet-soft)); }
+.badge { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; color: #fff; font-family: var(--display); font-size: 1.3rem;
+  background: linear-gradient(135deg, var(--brand-a), var(--brand-b)); }
+.card.done .badge { background: var(--ok); }
+.ttl { font-family: var(--display); font-size: 1.3rem; line-height: 1.2; }
+.ttl small { display: block; font-family: var(--body); font-size: .85rem; color: var(--muted); }
+.prog { font-size: .85rem; color: var(--muted); white-space: nowrap; text-align: center; }
+.prog .bar { width: 84px; margin: 3px 0 0; }
+.card.done .prog { color: var(--ok); font-weight: 700; }
+.card.done .prog .bar i { background: var(--ok); }
+.card > summary::after { content: "▾"; grid-column: 3; grid-row: 1; display: none; }
+.body { padding: 4px 18px 18px; }
+.body h3 { font-family: var(--display); font-weight: 400; font-size: 1.1rem; margin: 16px 0 8px; display: flex; align-items: center; gap: 8px; }
+.body h3 .tag { font-family: var(--body); font-size: .75rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; }
+.tag.ex { background: var(--violet-soft); color: var(--violet); }
+.tag.ck { background: var(--blue-soft); color: var(--blue); }
+
+/* הדוגמה: דף לבן עם פס סגול, כמו קטע מתוך עבודה */
+.ex { border: 1px solid var(--line); border-inline-start: 5px solid var(--violet); border-radius: 8px; padding: 10px 16px; background: #fcfbff; font-size: .97rem; }
+.ex p { margin: 6px 0; }
+.ex .lbl { font-weight: 700; color: var(--violet); }
+.ex table { width: 100%; border-collapse: collapse; font-size: .88rem; margin: 8px 0; }
+.ex th, .ex td { border: 1px solid var(--line); padding: 5px 9px; text-align: start; vertical-align: top; }
+.ex th { background: var(--violet-soft); color: #3d2a85; font-weight: 600; }
+.ex .ltr { direction: ltr; text-align: right; font-size: .82rem; overflow-wrap: anywhere; }
+.ex { overflow-x: auto; }
+
+/* לא ככה / אלא ככה */
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.vs > div { border-radius: 8px; padding: 10px 14px; font-size: .95rem; }
+.vs .no { background: var(--no-soft); border-top: 4px solid var(--no); }
+.vs .yes { background: var(--ok-soft); border-top: 4px solid var(--ok); }
+.vs b { display: block; margin-bottom: 4px; }
+.vs .no b { color: var(--no); }
+.vs .yes b { color: var(--ok); }
+.vs p { margin: 0; }
+.vs small { display: block; margin-top: 6px; color: var(--muted); }
+
+/* הבדיקה */
+ul.check { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+ul.check label { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); transition: background .15s, border-color .15s; }
+ul.check label:hover { border-color: var(--blue); }
+ul.check input { appearance: none; -webkit-appearance: none; width: 22px; height: 22px; flex: none; margin: 2px 0 0; border: 2px solid #aab0d6; border-radius: 6px; background: #fff; cursor: pointer; display: grid; place-items: center; }
+ul.check input::after { content: "✓"; color: #fff; font-weight: 700; font-size: 15px; transform: scale(0); transition: transform .12s; }
+ul.check input:checked { background: var(--ok); border-color: var(--ok); }
+ul.check input:checked::after { transform: scale(1); }
+ul.check input:focus-visible { outline: 3px solid var(--blue-soft); outline-offset: 2px; }
+ul.check input:checked + span { color: var(--muted); }
+ul.check label:has(input:checked) { background: var(--ok-soft); border-color: #bfe3d5; }
+.ready { display: none; margin: 12px 0 0; background: var(--ok-soft); color: var(--ok); font-weight: 700; border-radius: 8px; padding: 8px 14px; }
+.card.done .ready { display: block; }
+.later { font-size: .75rem; font-weight: 600; color: var(--violet); background: var(--violet-soft); border-radius: 999px; padding: 1px 8px; margin-inline-end: 4px; white-space: nowrap; }
+
+footer { margin: 34px 0 40px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+
+@media (max-width: 620px) {
+  body { font-size: 16px; }
+  .steps { grid-template-columns: 1fr; margin-top: -40px; }
+  .vs { grid-template-columns: 1fr; }
+  .card > summary { padding: 12px 14px; gap: 4px 10px; }
+  .badge { width: 36px; height: 36px; font-size: 1.1rem; }
+  .ttl { font-size: 1.12rem; }
+  .prog .bar { width: 56px; }
+  .body { padding: 4px 14px 16px; }
+  .ex table { font-size: .8rem; }
+  .ex th, .ex td { padding: 4px 6px; }
+}
+@media print {
+  .tools, .nav { display: none; }
+  .card { box-shadow: none; break-inside: avoid; }
+  .mast { padding: 16px 0; }
+  .steps { margin-top: 10px; }
+}
+/* ===== תוספות לדף התכנון (21.12): שרטוט דשבורד, סוגי גרפים, קוד ===== */
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.pill { font-size: .78rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); }
+.pill.a { background: #e3f4fb; color: #136b8a; }
+.pill.b { background: var(--violet-soft); color: var(--violet); }
+.pill.f { background: #fff4dc; color: #8a5a00; }
+.dec { margin: 4px 0 10px; font-size: .95rem; }
+.dec b { color: var(--violet); }
+
+/* השרטוט: "מסך" של דשבורד */
+.screen { border: 1px solid #cfd3ea; border-radius: 10px; background: #f7f8fd; padding: 10px; margin: 6px 0 4px; }
+.scr-top { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
+.scr-top .q { font-family: var(--display); font-size: 1.02rem; line-height: 1.25; }
+.slicer { display: inline-flex; align-items: center; gap: 6px; font-size: .82rem; font-weight: 600; color: #8a5a00; background: #fff4dc; border: 1px dashed #e0b45a; border-radius: 6px; padding: 3px 10px; white-space: nowrap; }
+.slicer::before { content: "☰"; font-weight: 400; }
+.scr-kpi { display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid var(--line); border-inline-start: 5px solid var(--blue); border-radius: 8px; padding: 8px 14px; margin: 8px 0; }
+.scr-kpi .big { font-family: var(--display); font-size: 1.9rem; color: var(--blue); line-height: 1; }
+.scr-kpi .lbl { font-size: .9rem; }
+.scr-kpi .lbl small { display: block; color: var(--muted); }
+.scr-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.tile { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px 6px; display: flex; flex-direction: column; }
+.tile .st { font-size: .84rem; font-weight: 600; line-height: 1.3; min-height: 2.2em; }
+.tile .st i { font-style: normal; color: var(--violet); font-family: var(--display); margin-inline-end: 4px; }
+.tile svg { width: 100%; height: 70px; margin: 4px 0 2px; }
+.tile .kind { font-size: .75rem; color: var(--muted); text-align: center; }
+.scr-filter { font-size: .82rem; color: var(--muted); margin: 6px 2px 0; }
+.scr-filter b { color: var(--ink); }
+
+/* טבלת "למה" */
+.why { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 6px 0; }
+.why th, .why td { border: 1px solid var(--line); padding: 6px 9px; text-align: start; vertical-align: top; }
+.why th { background: var(--blue-soft); color: #23408f; font-weight: 600; }
+.why td:first-child { font-family: var(--display); color: var(--violet); width: 2em; text-align: center; }
+.why .cols { color: var(--muted); font-size: .82rem; }
+.trap { background: var(--no-soft); border-inline-start: 5px solid var(--no); border-radius: 8px; padding: 8px 14px; font-size: .95rem; margin: 10px 0; }
+.trap b { color: var(--no); }
+.trap ul { margin: 4px 0 0; padding-inline-start: 20px; }
+
+/* סוגי הגרפים */
+.kinds { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin: 8px 0; }
+.kinds > div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; box-shadow: var(--shadow); }
+.kinds svg { width: 100%; height: 56px; }
+.kinds b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.05rem; }
+.kinds .askq { font-size: .85rem; color: var(--violet); font-weight: 600; }
+.kinds p { margin: 2px 0 0; font-size: .85rem; color: var(--muted); line-height: 1.45; }
+.rules { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.rules li { background: var(--surface); border-radius: 10px; border-top: 4px solid var(--violet); box-shadow: var(--shadow); padding: 10px 14px; font-size: .92rem; }
+.rules b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.05rem; }
+pre.code { direction: ltr; text-align: left; background: #1e2240; color: #e8eaff; border-radius: 8px; padding: 10px 14px; font-size: .82rem; line-height: 1.55; overflow-x: auto; margin: 6px 0 10px; }
+.body p { margin: 6px 0; }
+@media (max-width: 620px) {
+  .scr-grid { grid-template-columns: 1fr; }
+  .rules { grid-template-columns: 1fr; }
+  .why { font-size: .82rem; }
+}
+@media print { .screen { break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<header class="mast">
+<div class="wrap">
+<p class="eyebrow">מגמת מידע ונתונים · י״ב · <a href="index.html">פאוור BI</a> · נועה וטל</p>
+<h1>תכנון הדשבורדים</h1>
+<p class="sub">יד שנייה בבריטניה: 8 דשבורדים. לכל אחד, אילו גרפים ולמה דווקא הם.</p>
+</div>
+</header>
+
+<div class="wrap">
+<ol class="steps">
+<li><b><span class="num">1</span>כותרת = השאלה</b><span>שאלת המחקר יושבת למעלה, ולידה סלייסר אחד.</span></li>
+<li><b><span class="num">2</span>מספר אחד למעלה</b><span>כרטיס KPI שעונה על השאלה, ועל כמה משתמשים (n).</span></li>
+<li><b><span class="num">3</span>3–4 גרפים</b><span>לכל גרף תת-שאלה משלו, והיא הכותרת שלו.</span></li>
+</ol>
+
+<p class="note"><b>המספרים לא כתובים כאן.</b> בשרטוטים יש ״?״ במקום מספר: אותו אתן מגלות. <b>הצבעים בשרטוט</b> רק מראים סוג גרף, הם לא נתונים.
+<b>בינה מלאכותית?</b> נותנות לה את השרטוט ואת מה שבניתן, ומבקשות שתגיד מה חסר, לא שתבנה.</p>
+
+<section style="margin-top:26px">
+<h2 class="sec-h">איזה גרף לאיזו שאלה</h2>
+<div class="kinds" id="kinds"></div>
+<ul class="rules">
+<li><b>אחוזים, לא מספרים</b>כשמשווים קבוצות. רוב המשתמשים נשים, אז כמעט בכל דבר ״יהיו יותר נשים״. מה שאומר משהו הוא האחוז מתוך כל קבוצה.</li>
+<li><b>חציון, לא רק ממוצע</b>משתמש חריג אחד מושך את הממוצע רחוק. בכל עמודה בודקות מה הערך הכי גבוה.</li>
+<li><b>״הולך יחד״, לא ״גורם״</b>אין בנתונים תאריכים, אז אי אפשר לדעת מה קרה קודם.</li>
+</ul>
+</section>
+
+<nav class="nav" aria-label="הדשבורדים">
+<h2>הדשבורדים</h2>
+<div class="chips" id="chips"></div>
+<div class="tools">
+<button id="a-open" type="button">לפתוח את כולם</button>
+<button id="a-close" type="button">לסגור את כולם</button>
+<button id="a-reset" type="button">לנקות את הסימונים</button>
+</div>
+</nav>
+
+<main id="main">
+
+<details class="card" id="cols">
+<summary><span class="badge">0</span><span class="ttl">לפני הכול: העמודות המחושבות<small>בונות פעם אחת, ומשתמשות בהן בכל הדשבורדים</small></span><span class="prog"><span class="t"></span><span class="bar"><i></i></span></span></summary>
+<div class="body">
+<p>בנתונים אין עמודה שאומרת ״מוכרת״ או ״רדום״. יש רק מספרים. רוב השאלות מדברות על <b>קבוצות</b>, ולכן בונות עמודה שהופכת את המספרים לתווית, ואותה שמים על ציר, במקרא או בסלייסר.</p>
+<h3>בפאוור BI <span class="tag ck">Power Query</span></h3>
+<p>Home ← Transform data ← <b>Add Column ← Custom Column</b>. שם, נוסחה, OK. בכותרת העמודה: <b>Text</b>. בסוף: Close &amp; Apply.</p>
+<p><b>״תפקיד״</b> (״גם וגם״ ראשון: המקרה הכי צר בא קודם, אחרת מי שגם קנתה תקבל ״מוכר/ת״)</p>
+<pre class="code">if [productsSold] &gt; 0 and [productsBought] &gt; 0 then "גם וגם"
+else if [productsSold] &gt; 0 then "מוכר/ת"
+else if [productsBought] &gt; 0 then "קונה"
+else "רדום/ה"</pre>
+<p><b>״פלטפורמה״</b> (אם יש שגיאה: לשנות את סוג <code>hasAnyApp</code> ל-True/False)</p>
+<pre class="code">if [hasAnyApp] then "אפליקציה" else "אתר בלבד"</pre>
+<p><b>קבוצות.</b> New group בפאוור BI מחלק רק לטווחים שווים, ולכן גם הקבוצות נבנות כעמודה. <b>המספר בתחילת התווית</b> שומר על הסדר בגרף.</p>
+<pre class="code">// קבוצת מכירות
+if [productsSold] = 0 then "0. לא מכר/ה"
+else if [productsSold] = 1 then "1. פריט אחד"
+else if [productsSold] &lt;= 5 then "2. 2–5"
+else if [productsSold] &lt;= 20 then "3. 6–20"
+else "4. מעל 20"
+
+// קבוצת קניות
+if [productsBought] = 0 then "0. לא קנה/תה"
+else if [productsBought] = 1 then "1. פריט אחד"
+else if [productsBought] &lt;= 5 then "2. 2–5"
+else "3. 6 ומעלה"
+
+// קבוצת כניסה
+if [daysSinceLastLogin] &lt;= 30 then "1. עד 30 יום"
+else if [daysSinceLastLogin] &lt;= 90 then "2. 31–90"
+else if [daysSinceLastLogin] &lt;= 365 then "3. 91–365"
+else "4. מעל שנה"
+
+// לייק ומועדפים
+if [socialProductsLiked] &gt; 0 then "עשה לייק" else "בלי לייק"
+if [productsWished] &gt; 0 then "שמר במועדפים" else "בלי מועדפים"</pre>
+<h3>באקסל <span class="tag ex">Ctrl+T קודם</span></h3>
+<pre class="code">=IF(AND([@productsSold]&gt;0,[@productsBought]&gt;0),"גם וגם",IF([@productsSold]&gt;0,"מוכר/ת",IF([@productsBought]&gt;0,"קונה","רדום/ה")))
+=IF([@hasAnyApp],"אפליקציה","אתר בלבד")
+=IFS([@productsSold]=0,"0. לא מכר/ה",[@productsSold]=1,"1. פריט אחד",[@productsSold]&lt;=5,"2. 2–5",[@productsSold]&lt;=20,"3. 6–20",TRUE,"4. מעל 20")</pre>
+<h3>בודקות <span class="tag ck">✓ נשמר בדפדפן</span></h3>
+<ul class="check">
+<li><label><input type="checkbox"><span>ספרנו כמה יש מכל ערך של ״תפקיד״: 100 גם וגם · 189 מוכר/ת · 692 קונה · 10,329 רדום/ה</span></label></li>
+<li><label><input type="checkbox"><span>״אפליקציה״ יצא 2,653</span></label></li>
+<li><label><input type="checkbox"><span>הקבוצות מופיעות בגרף בסדר הנכון</span></label></li>
+<li><label><input type="checkbox"><span>כתבנו בפרק 3 לכל עמודה: מאילו עמודות, מה הכלל, ולמה צריך אותה</span></label></li>
+</ul>
+<p class="ready">✓ העמודות מוכנות. אפשר לבנות דשבורדים.</p>
+</div>
+</details>
+
+</main>
+
+<footer>יד שנייה בבריטניה · נועה וטל · מגמת מידע ונתונים י״ב · תשפ״ז. <a href="avoda.html">בודקות את הפרק</a> · המסע שלכן במסע תלמיד.</footer>
+</div>
+
+<script>
+/* הדשבורדים נבנים מהרשימה הזו. בלי מספרים מהנתונים: את אלה התלמידות מגלות. */
+(function () {
+  var C = { blue: '#2f5bd0', violet: '#6a43c9', soft: '#c9d3f5', grey: '#cfd2df', ok: '#18795f' };
+  /* שרטוט קטן לכל סוג גרף */
+  function svg(kind) {
+    var s = '<svg viewBox="0 0 160 70" aria-hidden="true">', i;
+    if (kind === 'card') s += '<rect x="30" y="10" width="100" height="50" rx="6" fill="#fff" stroke="' + C.soft + '"/><text x="80" y="47" text-anchor="middle" font-size="30" fill="' + C.blue + '" font-family="Secular One, Arial">?</text>';
+    else if (kind === 'donut') s += '<circle cx="80" cy="35" r="24" fill="none" stroke="' + C.grey + '" stroke-width="13"/><circle cx="80" cy="35" r="24" fill="none" stroke="' + C.blue + '" stroke-width="13" stroke-dasharray="40 151" transform="rotate(-90 80 35)"/><circle cx="80" cy="35" r="24" fill="none" stroke="' + C.violet + '" stroke-width="13" stroke-dasharray="18 151" stroke-dashoffset="-40" transform="rotate(-90 80 35)"/>';
+    else if (kind === 'bars') { var h = [38, 52, 26, 44]; for (i = 0; i < 4; i++) s += '<rect x="' + (28 + i * 28) + '" y="' + (62 - h[i]) + '" width="18" height="' + h[i] + '" rx="2" fill="' + (i % 2 ? C.violet : C.blue) + '"/>'; s += '<line x1="20" y1="62" x2="140" y2="62" stroke="' + C.grey + '"/>'; }
+    else if (kind === 'stack') { var p = [[34, 10, 8], [28, 14, 10], [38, 6, 8]]; for (i = 0; i < 3; i++) { var x = 36 + i * 34, y = 6; s += '<rect x="' + x + '" y="' + y + '" width="22" height="' + p[i][0] + '" fill="' + C.grey + '"/>'; y += p[i][0]; s += '<rect x="' + x + '" y="' + y + '" width="22" height="' + p[i][1] + '" fill="' + C.blue + '"/>'; y += p[i][1]; s += '<rect x="' + x + '" y="' + y + '" width="22" height="' + p[i][2] + '" fill="' + C.violet + '"/>'; } s += '<line x1="26" y1="62" x2="134" y2="62" stroke="' + C.grey + '"/>'; }
+    else if (kind === 'bins') { var b = [52, 34, 18, 8]; for (i = 0; i < 4; i++) s += '<rect x="' + (26 + i * 28) + '" y="' + (62 - b[i]) + '" width="24" height="' + b[i] + '" fill="' + C.blue + '"/>'; s += '<line x1="20" y1="62" x2="140" y2="62" stroke="' + C.grey + '"/>'; }
+    else if (kind === 'top') { for (i = 0; i < 6; i++) s += '<rect x="' + (20 + i * 21) + '" y="' + (8 + i * 8) + '" width="14" height="' + (54 - i * 8) + '" fill="' + C.violet + '"/>'; s += '<line x1="14" y1="62" x2="146" y2="62" stroke="' + C.grey + '"/>'; }
+    else if (kind === 'scatter') { var pt = [[30, 55], [38, 50], [45, 52], [52, 44], [60, 46], [68, 38], [76, 40], [86, 30], [96, 32], [108, 22], [120, 18], [40, 58], [34, 58], [130, 12]]; pt.forEach(function (q) { s += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="3.2" fill="' + C.blue + '" fill-opacity=".75"/>'; }); s += '<line x1="22" y1="62" x2="140" y2="62" stroke="' + C.grey + '"/><line x1="22" y1="6" x2="22" y2="62" stroke="' + C.grey + '"/>'; }
+    return s + '</svg>';
+  }
+  var KN = { card: 'כרטיס', donut: 'דונאט', bars: 'עמודות', stack: 'עמודות 100%', bins: 'עמודות של קבוצות', top: 'עמודות Top 10', scatter: 'Scatter' };
+
+  var KINDS = [
+    ['card', 'כמה? איזה אחוז?', 'התשובה היא מספר אחד. אין מה לצייר.'],
+    ['donut', 'איך זה מתחלק?', 'חלקים של שלם אחד. עד 3–4 חלקים, אחרת הקטנים נעלמים.'],
+    ['bars', 'מי יותר?', 'העין משווה גבהים בקלות. גם ממוצע וחציון זה ליד זה.'],
+    ['stack', 'מי יותר, כשהקבוצות בגודל שונה?', 'כל קבוצה מקבלת אותו גובה, והשאלה היא איזה אחוז ממנה. ״רדום/ה״ באפור.'],
+    ['bins', 'כמה עשו 1, 2–5, מעל 20?', 'רואים אם רובם קטנים או גדולים. הקבוצות מהעמודה המחושבת.'],
+    ['top', 'מי הגדולים?', 'רק המובילים, מהגדול לקטן.'],
+    ['scatter', 'יותר X הולך יחד עם יותר Y?', 'כל משתמש הוא נקודה. רואים אם יש כיוון, לא מה גורם למה.']
+  ];
+  document.getElementById('kinds').innerHTML = KINDS.map(function (k) {
+    return '<div>' + svg(k[0]) + '<b>' + KN[k[0]] + '</b><span class="askq">' + k[1] + '</span><p>' + k[2] + '</p></div>';
+  }).join('');
+
+  /* who: s = משותפת, a = א׳ מוכרים, b = ב׳ קונים. charts: [סוג, תת-שאלה, למה, שדות] */
+  var D = [
+    { who: 's', q: 'מי הלקוח/ה? נשים וגברים, אפליקציה או אתר', dec: 'למי לכוון את הפרסום, והאם להשיק קודם אפליקציה',
+      kpi: 'כמה משתמשים, ואיזה אחוז מהם נשים ובאפליקציה', sl: 'ימים מהכניסה האחרונה', slWhy: 'משתנה משהו כשמסתכלים רק על מי שנכנס לאחרונה?',
+      ch: [['card', 'כמה נשים וגברים, וכמה באפליקציה?', 'קודם יודעות כמה גדולה כל קבוצה. בלי זה אי אפשר לקרוא את שאר הגרפים.', 'gender · פלטפורמה · ספירת identifierHash'],
+           ['stack', 'איזה אחוז מכל מגדר מוכר, ואיזה קונה?', 'הקבוצות בגודל שונה מאוד, אז משווים באחוזים מתוך כל מגדר.', 'ציר: gender · מקרא: תפקיד'],
+           ['stack', 'אפליקציה מול אתר: מי מוכר ומי קונה?', 'אותה סיבה, בחתך של פלטפורמה.', 'ציר: פלטפורמה · מקרא: תפקיד'],
+           ['bars', 'מוכרות מול מוכרים (הטבלה המשלימה)', 'כאן הטבלה המשלימה נכנסת לדשבורד ומתחברת לראשית.', 'sex · nbsellers · meanproductssold']],
+      trap: ['אם רוב המשתמשים נשים, ברור שרוב המוכרים נשים. אז מה כן אומר משהו: המספר או האחוז?', 'האפליקציה גורמת למכירות, או שמי שמוכר הרבה מוריד אותה?', 'בטבלה המשלימה מספר המוכרים שונה ממה שיצא לכן. למה?'] },
+    { who: 's', q: 'איך נראית הקהילה? כמה באמת פעילים, באיזה תפקיד, ומתי נכנסו לאחרונה', dec: 'כמה משתמשים אפשר ״להעיר״, ועל מי לא לבזבז כסף',
+      kpi: 'איזה אחוז מהמשתמשים פעיל', sl: 'פלטפורמה', slWhy: 'האם באפליקציה התמונה אחרת?',
+      ch: [['donut', 'איך מתחלקים ארבעת התפקידים?', 'חלקים של שלם. אם פרוסה אחת ענקית, מוסיפות לידה עמודות של התפקידים הפעילים בלבד.', 'תפקיד · ספירת identifierHash'],
+           ['stack', 'מתי נכנסו לאחרונה, בכל תפקיד?', 'משווים תפקידים בגודל שונה מאוד, אז באחוזים.', 'ציר: תפקיד · מקרא: קבוצת כניסה'],
+           ['bars', 'כמה ימים עברו מהכניסה האחרונה?', 'חציון, כי בעמודה הזו יש ערך חריג. מצאו אותו.', 'תפקיד · חציון daysSinceLastLogin'],
+           ['card', 'כמה מה״רדומים״ עשו לייק או שמרו פריט?', 'מספר אחד שמראה שגם ב״רדומים״ יש מי שמתעניין.', 'פילטר: תפקיד = רדום/ה · לייק או מועדפים']],
+      trap: ['מי שעשה הרבה לייקים ולא קנה ולא מכר, הוא באמת רדום? איך תגדירו, ומה זה משנה לרועי?', 'מה הערך הכי גבוה ב-daysSinceLastLogin? כמה שנים זה? מה הוא עושה לממוצע?'] },
+    { who: 'a', q: 'מבנה המכירות: מעט מוכרים גדולים, או הרבה קטנים?', dec: 'לטפח כמה ״מוכרות-על״, או לגייס הרבה מוכרים קטנים',
+      kpi: 'כמה פריטים מוכר/ת טיפוסי/ת (חציון)', sl: 'מגדר', slWhy: 'המבנה דומה אצל נשים ואצל גברים?', filter: 'מוכרים בלבד: productsSold גדול מ-0',
+      ch: [['bins', 'כמה מוכרים מכרו 1 / 2–5 / 6–20 / מעל 20?', 'רואים אם רוב המוכרים קטנים.', 'קבוצת מכירות · ספירה'],
+           ['top', 'מי עשרת המוכרים הגדולים?', 'רואים את הגדולים, ועד כמה הם גדולים מהשאר.', 'identifierHash · productsSold · Top N = 10'],
+           ['card', 'איזה חלק מכל הפריטים מכרו עשרת הגדולים?', 'עונה ישר על ״מעט גדולים או הרבה קטנים״. שני כרטיסים: הסך הכול, והסכום של העשרה.', 'סכום productsSold'],
+           ['card', 'מוכר/ת ״רגיל/ה״: ממוצע או חציון?', 'שני כרטיסים זה ליד זה. ההבדל ביניהם הוא חלק מהתשובה.', 'ממוצע וחציון productsSold']],
+      trap: ['מה קורה לממוצע בלי המוכרת הכי גדולה?', 'בגרף Top 10, ״אחוז מהסך הכול״ מחושב רק מתוך העשרה. לכן את החלק שלהם מחשבים בכרטיסים.'] },
+    { who: 'a', q: 'המלאי של המוכרים: מה מוצע עכשיו, ומה כבר נמכר?', dec: 'האם לעודד מוכרים להעלות עוד פריטים',
+      kpi: 'איזה אחוז מהמוכרים לא מציע כרגע כלום', sl: 'מגדר', slWhy: 'יש הבדל במלאי בין נשים לגברים?',
+      ch: [['scatter', 'יותר מוצע הולך יחד עם יותר נמכר?', 'שני מספרים לכל מוכר/ת. בודקות אם הנקודות עולות יחד.', 'productsListed מול productsSold · מוכרים בלבד'],
+           ['card', 'כמה מציעים פריטים, ועוד לא מכרו אף אחד?', 'אלה המוכרים ״בדרך״, שאפשר לעזור להם.', 'productsListed > 0 · productsSold = 0'],
+           ['bars', 'כמה מוצע, לפי תפקיד?', 'חציון, כדי שמוכרת אחת עם המון פריטים לא תסתיר את השאר.', 'תפקיד · חציון productsListed']],
+      trap: ['productsListed הוא מה שמוצע היום, ו-productsSold כל מה שנמכר אי פעם. מוכרת שמכרה הכול, איפה היא בגרף?', 'מה זה אומר על ״יותר מוצע = יותר נמכר״?'] },
+    { who: 'a', q: 'נוכחות חברתית: עוקבים ותמונת פרופיל הולכים יחד עם מכירות?', dec: 'האם להשקיע בפיצ׳רים חברתיים (עוקבים, תמונת פרופיל)',
+      kpi: 'איזה אחוז מהמשתמשים עם מספר העוקבים הכי נפוץ', sl: 'מגדר', slWhy: 'הקשר דומה אצל נשים ואצל גברים?',
+      ch: [['bins', 'כמה עוקבים יש לרוב המשתמשים?', 'כמה משתמשים לכל מספר עוקבים. קודם מבינות מה ״רגיל״ בעמודה.', 'socialNbFollowers · ספירה'],
+           ['bars', 'יש למוכרים יותר עוקבים?', 'ממוצע וגם חציון לפי תפקיד. אם שניהם מספרים אותו סיפור, אפשר לסמוך עליו.', 'תפקיד · socialNbFollowers'],
+           ['stack', 'עם תמונת פרופיל מול בלי: איך מתחלקים התפקידים?', 'שתי קבוצות בגודל שונה מאוד, אז באחוזים.', 'ציר: hasProfilePicture · מקרא: תפקיד'],
+           ['scatter', 'יותר עוקבים הולך יחד עם יותר מכירות?', 'כל מוכר/ת היא נקודה.', 'socialNbFollowers מול productsSold · מוכרים בלבד']],
+      trap: ['למה לכמעט כולם יש אותו מספר עוקבים? מה זה אומר על משתמש חדש?', 'מה בא קודם: עוקבים ואז מכירות, או מכירות ואז עוקבים?', 'כמה משתמשים יש בקבוצה ״בלי תמונה״? מספיק כדי להגיד משהו?'] },
+    { who: 'b', q: 'מלייק לקנייה: מי מתעניין, ומי באמת קונה?', dec: 'על מי לכוון תזכורות והטבות, כדי להפוך מתעניינים לקונים',
+      kpi: 'כמה ״כמעט קונים״: לייק או מועדפים, ואף קנייה', sl: 'פלטפורמה', slWhy: 'באפליקציה יותר לייקים הופכים לקנייה?',
+      ch: [['bars', 'מי שעשה לייק קונה יותר?', 'אחוז הקונים, עם לייק ובלי. באחוזים, כי הקבוצות בגודל שונה.', 'לייק כן/לא · אחוז productsBought > 0'],
+           ['bars', 'ומי ששמר במועדפים?', 'אותה שאלה, עם עמודה אחרת. מה חזק יותר?', 'מועדפים כן/לא · אחוז קונים'],
+           ['bins', 'מתי ה״כמעט קונים״ נכנסו לאחרונה?', 'מי מהם עוד ״חם״, ושווה לפנות אליו.', 'פילטר: כמעט קונים · קבוצת כניסה']],
+      trap: ['מצאו את המשתמשת עם הכי הרבה מועדפים. כמה מכל המועדפים הם שלה?', 'אתן קובעות מה זה ״לאחרונה״: 30 יום? 90? מה משתנה ברשימה?'] },
+    { who: 'b', q: 'נאמנות: מי קונה שוב, ומי רק פעם אחת?', dec: 'במה להשקיע כדי שקונה יחזור',
+      kpi: 'איזה אחוז מהקונים קנה יותר מפעם אחת', sl: 'מגדר', slWhy: 'נשים וגברים חוזרים באותה מידה?', filter: 'קונים בלבד: productsBought גדול מ-0',
+      ch: [['bins', 'כמה קנו 1 / 2–5 / 6 ומעלה?', 'רואים את כל הטווח, לא רק ״פעם אחת או יותר״.', 'קבוצת קניות · ספירה'],
+           ['bars', 'מה מבדיל את מי שחוזר: לייקים, מועדפים, כניסה?', 'חציון, כי יש קונים חריגים. קנה 1 מול 2 ומעלה.', 'חציון socialProductsLiked · productsWished · daysSinceLastLogin'],
+           ['stack', 'מי שחוזר משתמש יותר באפליקציה?', 'שתי קבוצות בגודל שונה, אז באחוזים.', 'ציר: קנה 1 / 2+ · מקרא: פלטפורמה']],
+      trap: ['״קנה 2 פריטים״ זה בהכרח ״חזר״? אולי קנה שניים באותו יום.', 'מי זה הקונה שקנה הכי הרבה: לקוח רגיל, או אולי חנות?'] },
+    { who: 'b', q: 'מקונה למוכרת: האם הלולאה של יד שנייה קורית?', dec: 'האם לעודד קונים להתחיל גם למכור',
+      kpi: 'איזה אחוז מהקונים גם מוכר', sl: 'פלטפורמה', slWhy: 'הלולאה קורית יותר באפליקציה?', filter: 'קונים בלבד',
+      ch: [['donut', 'איזה חלק מהקונים גם מוכר?', 'שני חלקים של שלם אחד: ״קונה״ מול ״גם וגם״.', 'תפקיד (קונה / גם וגם)'],
+           ['bars', 'מי חוזר לקנות יותר?', 'אחוז שקנו 2 ומעלה, לפי תפקיד. באחוזים.', 'תפקיד · אחוז productsBought ≥ 2'],
+           ['bars', 'מי פעיל יותר?', 'חציון לייקים וימים מהכניסה, כי יש משתמשים חריגים.', 'תפקיד · חציון socialProductsLiked · daysSinceLastLogin']],
+      trap: ['״גם וגם״ היא קבוצה קטנה. כמה הם, ומול מה משווים כדי לדעת אם זה הרבה?', 'מה בא קודם: קנייה או מכירה? הנתונים יכולים לענות על זה?'] }
+  ];
+  var WHO = { s: ['pill', 'משותפת'], a: ['pill a', 'א׳ · צד המוכרים'], b: ['pill b', 'ב׳ · צד הקונים'] };
+
+  var chips = [], cards = [];
+  chips.push('<a class="chip" href="#cols" data-for="cols"><span class="k">0</span><span class="t">העמודות המחושבות</span><span class="bar"><i></i></span></a>');
+  D.forEach(function (d, n) {
+    var id = 'd' + (n + 1), w = WHO[d.who];
+    chips.push('<a class="chip" href="#' + id + '" data-for="' + id + '"><span class="k">' + (n + 1) + '</span><span class="t">' + d.q.split(/[?:]/)[0] + '</span><span class="bar"><i></i></span></a>');
+    var tiles = d.ch.map(function (c, i) {
+      return '<div class="tile"><span class="st"><i>' + (i + 1) + '</i>' + c[1] + '</span>' + svg(c[0]) + '<span class="kind">' + KN[c[0]] + '</span></div>';
+    }).join('');
+    var rows = d.ch.map(function (c, i) {
+      return '<tr><td>' + (i + 1) + '</td><td><b>' + KN[c[0]] + '</b><br>' + c[2] + '</td><td class="cols" dir="auto">' + c[3] + '</td></tr>';
+    }).join('');
+    var checks = ['כל גרף עם תת-שאלה בכותרת, ו-n'].concat(d.ch.map(function (c, i) { return 'גרף ' + (i + 1) + ': ' + c[1]; }), ['כרטיס KPI וסלייסר ' + d.sl, 'יש לנו תשובה ל״לחשוב לפני שמציגות״']);
+    cards.push('<details class="card" id="' + id + '"><summary><span class="badge">' + (n + 1) + '</span><span class="ttl">' + d.q + '<small>' + w[1] + '</small></span><span class="prog"><span class="t"></span><span class="bar"><i></i></span></span></summary><div class="body">' +
+      '<div class="tags"><span class="' + w[0] + '">' + w[1] + '</span><span class="pill f">סלייסר: ' + d.sl + '</span></div>' +
+      '<p class="dec"><b>ההחלטה של רועי:</b> ' + d.dec + '.</p>' +
+      '<h3>ככה הדשבורד ייראה <span class="tag ex">שרטוט</span></h3>' +
+      '<div class="screen"><div class="scr-top"><span class="q">' + d.q + '</span><span class="slicer">' + d.sl + '</span></div>' +
+      '<div class="scr-kpi"><span class="big">?</span><span class="lbl"><b>KPI:</b> ' + d.kpi + '<small>n = ? משתמשים</small></span></div>' +
+      '<div class="scr-grid">' + tiles + '</div>' +
+      (d.filter ? '<p class="scr-filter"><b>פילטר על כל הדף:</b> <span dir="auto">' + d.filter + '</span></p>' : '') + '</div>' +
+      '<h3>למה דווקא הגרפים האלה</h3><table class="why"><tr><th>#</th><th>הגרף, ולמה</th><th>שדות</th></tr>' + rows + '</table>' +
+      '<p><b>למה הסלייסר ' + d.sl + ':</b> ' + d.slWhy + '</p>' +
+      '<div class="trap"><b>לחשוב לפני שמציגות</b><ul>' + d.trap.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div>' +
+      '<h3>בנינו <span class="tag ck">✓ נשמר בדפדפן</span></h3><ul class="check">' + checks.map(function (t) { return '<li><label><input type="checkbox"><span>' + t + '</span></label></li>'; }).join('') + '</ul>' +
+      '<p class="ready">✓ הדשבורד מוכן. אפשר להראות למורה.</p></div></details>');
+  });
+  document.getElementById('chips').innerHTML = chips.join('');
+  document.getElementById('main').insertAdjacentHTML('beforeend', cards.join(''));
+
+  /* טווחים כמו 2–5 מתהפכים בעברית ל-5–2. עוטפים אותם ב-bdi משמאל לימין (לא בתוך קוד) */
+  var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+    return /\d+[–-]\d+/.test(n.nodeValue) && !n.parentNode.closest('pre, code, script, bdi') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; } });
+  var tn = [], node; while ((node = tw.nextNode())) tn.push(node);
+  tn.forEach(function (t) {
+    var span = document.createElement('span');
+    span.innerHTML = t.nodeValue.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/(\d+[–-]\d+)/g, '<bdi dir="ltr">$1</bdi>');
+    t.parentNode.replaceChild(span, t);
+  });
+
+  /* סימונים ב-localStorage, כמו ב״בודקות את הפרק״ */
+  var KEY = 'tichnun-fashion-v1', saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { saved = {}; }
+  var all = [].slice.call(document.querySelectorAll('details.card'));
+  function count(card) {
+    var bx = card.querySelectorAll('ul.check input'), on = 0;
+    [].forEach.call(bx, function (b) { if (b.checked) on++; });
+    var done = bx.length && on === bx.length;
+    card.classList.toggle('done', !!done);
+    card.querySelector('.prog .t').textContent = on + '/' + bx.length;
+    card.querySelector('.prog .bar i').style.width = (bx.length ? 100 * on / bx.length : 0) + '%';
+    var chip = document.querySelector('.chip[data-for="' + card.id + '"]');
+    if (chip) { chip.classList.toggle('done', !!done); chip.querySelector('.bar i').style.width = (bx.length ? 100 * on / bx.length : 0) + '%'; }
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
+  all.forEach(function (card) {
+    [].forEach.call(card.querySelectorAll('ul.check input'), function (b, i) {
+      var k = card.id + ':' + i; b.checked = !!saved[k];
+      b.addEventListener('change', function () { saved[k] = b.checked; save(); count(card); });
+    });
+    count(card);
+  });
+  function setAll(open) { all.forEach(function (d) { d.open = open; }); }
+  document.getElementById('a-open').addEventListener('click', function () { setAll(true); });
+  document.getElementById('a-close').addEventListener('click', function () { setAll(false); });
+  document.getElementById('a-reset').addEventListener('click', function () {
+    if (!confirm('לנקות את כל הסימונים בדף?')) return;
+    saved = {}; save();
+    [].forEach.call(document.querySelectorAll('ul.check input'), function (b) { b.checked = false; });
+    all.forEach(count);
+  });
+  function openHash() { var t = location.hash && document.getElementById(location.hash.slice(1)); if (t && t.tagName === 'DETAILS') t.open = true; }
+  window.addEventListener('hashchange', openHash); openHash();
+})();
+</script>
+</body>
+</html>
